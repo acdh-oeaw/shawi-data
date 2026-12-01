@@ -43,8 +43,9 @@
          <publicationStmt>
             <publisher ref="https://ror.org/03anc3s24">Austrian Academy of Sciences</publisher>
             <publisher ref="https://ror.org/03prydq77">University of Vienna</publisher>
-            <distributor ref="https://ror.org/028bsh698">Austrian Center for Digital Humanities and Cultural Heritage</distributor>
+            <distributor ref="https://ror.org/028bsh698">Austrian Centre for Digital Humanities</distributor>
             <date>TODO Set publication date here</date>
+            <pubPlace>Vienna</pubPlace>
             <address>
                <addrLine>Bäckerstraße 13</addrLine>
                <addrLine>1010 Vienna</addrLine>
@@ -54,6 +55,7 @@
                <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence>
             </availability>
             <idno type="SHAWICorpusID">URFA-184</idno>
+            <idno type="teiSource">https://github.com/acdh-oeaw/shawi-data/blob/main/010_manannot/Urfa-184_Evil_Eye-Harran-2014.xml</idno>
          </publicationStmt>
          <sourceDesc>
             <recordingStmt>
@@ -108,7 +110,7 @@
       </fileDesc>
       <encodingDesc>
          <listPrefixDef>
-            <prefixDef ident="corpus" matchPattern="^(.+)$" replacementPattern="shawiCorpus.xml#$1">
+            <prefixDef ident="corpus" matchPattern="^(.+)$" replacementPattern="../103_tei_w/shawiCorpus.xml#$1">
                <p>Private URIs using the <code>teiCorpusHeader</code> prefix are pointers to any element in the <ref target="shawiCorpus.xml">SHAWI teiCorpus document</ref>.</p>
             </prefixDef>
             <prefixDef ident="share" matchPattern="^(.+)$" replacementPattern="\\share17.univie.ac.at\orientalistik\SHAWI\Recordings\*\*\$1.wav">
@@ -129,28 +131,34 @@
             <prefixDef ident="assets" matchPattern="^(.+)$" replacementPattern="https://shawi-assets.acdh.oeaw.ac.at/$1">
                <p>Private URIs using the <code>assets</code> prefix are pointers to the location of the SHAWI media assets.</p>
             </prefixDef>
+            <prefixDef ident="vtc" matchPattern="^(.+)$" replacementPattern="../vicav-library/vicav_textClasses.xml">
+               <p>Private URIs using the <code>vtc</code> prefix are pointers to the list of VICAV text classes.</p>
+            </prefixDef>
          </listPrefixDef>
       </encodingDesc>
       <profileDesc>
          <particDesc>
             <listPerson>
                <head>Speakers in URFA-184</head>
-               <person sameAs="corpus:Harran01">
-                  <name type="pseudonym">Harran01</name>
+               <person sameAs="corpus:Harran01" age="50s">
+                  <idno>Harran01</idno>
                </person>
-               <person sameAs="corpus:Harran02">
-                  <name type="pseudonym">Harran02</name>
+               <person sameAs="corpus:Harran02" age="40s">
+                  <idno>Harran02</idno>
                </person>
             </listPerson>
          </particDesc>
          <settingDesc>
-            <place sameAs="geo:harran">
-               <placeName>Harran</placeName>
-            </place>
+            <setting>
+               <placeName sameAs="geo:harran">Harran</placeName>
+            </setting>
          </settingDesc>
          <textClass>
-            <catRef target="corpus:AgainsttheEvilEye"/>
-            <catRef target="corpus:Gayfe"/>
+            <catRef scheme="vtc:datatypes.vicav" target="vtc:datatypes.vicav.ums"/>
+            <keywords scheme="corpus:subjects.shawi">
+               <term>Language, Poetry and Oral Literature</term>
+               <term>Supernatural, Magic and Omens</term>
+            </keywords>
          </textClass>
       </profileDesc>
       <revisionDesc status="done">
@@ -282,7 +290,7 @@
                   <pc xml:id="xTok_000076">,</pc>
                   <w xml:id="URFA-184_xTok_000077" lemmaRef="dict:DShaAr.waahad_001" xml:lang="ar-acm-x-shawi-vicav">wāḥad</w>
                   <w xml:id="URFA-184_xTok_000078" msd="1.pl." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.ihna_00000">iḥne</w>
-                  <seg xml:id="URFA-184_xSEG_000000" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.yoomin_00000">
+                  <seg xml:id="URFA-184_xSEG_000000" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.yoomin_00000" type="truncated" rendition="rend:ellipsisAfter">
                      <w join="right" xml:id="URFA-184_xTok_000079" lemmaRef="dict:DShaAr.yoom_00000" msd="sg." xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">yōm</w>
                      <w xml:id="URFA-184_xTok_000081" lemmaRef="dict:DShaAr.inn_000" xml:lang="ar-acm-x-shawi-vicav">in</w>
                   </seg>
@@ -352,7 +360,7 @@
                   <w xml:id="URFA-184_xTok_000144" lemmaRef="dict:DShaAr.ha_000" xml:lang="ar-acm-x-shawi-vicav" msd="3.sg.f.">ha</w>
                   <w join="right" xml:id="URFA-184_xTok_000145" lemmaRef="dict:DShaAr.al_000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">l</w>
                   <w join="right" xml:id="URFA-184_xTok_000147" lemmaRef="dict:DShaAr.xooga_000" msd="sg." xml:lang="ar-acm-x-shawi-vicav">xōǧe</w>
-                  <pc join="right" xml:id="xTok_000148">,</pc>
+                  <pc join="right" xml:id="xTok_000148">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-184_a5" xml:id="a24">She then goes to a sheikh and gives him two or three hundred million, even five hundred million. The sheikh fools her.</span>
@@ -360,7 +368,7 @@
             </div>
             <div corresp="#URFA-184_a6-audio-public #URFA-184_a6-audio-master" xml:id="URFA-184_a6">
                <u start="#T11" end="#T12" xml:lang="ar-acm-x-shawi-vicav" xml:id="URFA-184_a6_u1" who="corpus:Harran02">
-                  <w xml:id="URFA-184_xTok_000149" msd="ipfv.3.sg.m." lemmaRef="dict:DShaAr.gaam_00001" xml:lang="ar-acm-x-shawi-vicav">ygūm</w>
+                  <w xml:id="URFA-184_xTok_000149" lemmaRef="dict:DShaAr.yguum_000" xml:lang="ar-acm-x-shawi-vicav">ygūm</w>
                   <w join="right" xml:id="URFA-184_xTok_000151" lemmaRef="dict:DShaAr.ta_001" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:withBowBelow">tā</w>
                   <w join="right" xml:id="URFA-184_xTok_000153" msd="ipfv.1.sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.saawa_001" rendition="rend:dashAfter">sāwī</w>
                   <w join="right" xml:id="URFA-184_xTok_000155" lemmaRef="dict:DShaAr.il_00000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">l</w>
@@ -472,7 +480,7 @@
                   <w xml:id="URFA-184_xTok_000270" msd="1.pl." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.ihna_00000">iḥne</w>
                   <w xml:id="URFA-184_xTok_000273" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.hamdilla_000">alḥamdilla</w>
                   <w join="right" xml:id="URFA-184_xTok_000274" msd="sg." lemmaRef="dict:DShaAr.islaam_000" xml:lang="ar-acm-x-shawi-vicav">islām</w>
-                  <pc join="right" xml:id="xTok_000275">,</pc>
+                  <pc join="right" xml:id="xTok_000275">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-184_a9" xml:id="a28">But when it comes to piety and worship in the mosque I respect them, since we are Muslims, thank God.</span>

@@ -43,8 +43,9 @@
          <publicationStmt>
             <publisher ref="https://ror.org/03anc3s24">Austrian Academy of Sciences</publisher>
             <publisher ref="https://ror.org/03prydq77">University of Vienna</publisher>
-            <distributor ref="https://ror.org/028bsh698">Austrian Center for Digital Humanities and Cultural Heritage</distributor>
+            <distributor ref="https://ror.org/028bsh698">Austrian Centre for Digital Humanities</distributor>
             <date>TODO Set publication date here</date>
+            <pubPlace>Vienna</pubPlace>
             <address>
                <addrLine>Bäckerstraße 13</addrLine>
                <addrLine>1010 Vienna</addrLine>
@@ -54,6 +55,7 @@
                <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence>
             </availability>
             <idno type="SHAWICorpusID">URFA-012</idno>
+            <idno type="teiSource">https://github.com/acdh-oeaw/shawi-data/blob/main/010_manannot/Urfa-012_Lentils-Harran-2010.xml</idno>
          </publicationStmt>
          <sourceDesc>
             <recordingStmt>
@@ -104,7 +106,7 @@
       </fileDesc>
       <encodingDesc>
          <listPrefixDef>
-            <prefixDef ident="corpus" matchPattern="^(.+)$" replacementPattern="shawiCorpus.xml#$1">
+            <prefixDef ident="corpus" matchPattern="^(.+)$" replacementPattern="../103_tei_w/shawiCorpus.xml#$1">
                <p>Private URIs using the <code>teiCorpusHeader</code> prefix are pointers to any element in the <ref target="shawiCorpus.xml">SHAWI teiCorpus document</ref>.</p>
             </prefixDef>
             <prefixDef ident="share" matchPattern="^(.+)$" replacementPattern="\\share17.univie.ac.at\orientalistik\SHAWI\Recordings\*\*\$1.wav">
@@ -125,28 +127,34 @@
             <prefixDef ident="assets" matchPattern="^(.+)$" replacementPattern="https://shawi-assets.acdh.oeaw.ac.at/$1">
                <p>Private URIs using the <code>assets</code> prefix are pointers to the location of the SHAWI media assets.</p>
             </prefixDef>
+            <prefixDef ident="vtc" matchPattern="^(.+)$" replacementPattern="../vicav-library/vicav_textClasses.xml">
+               <p>Private URIs using the <code>vtc</code> prefix are pointers to the list of VICAV text classes.</p>
+            </prefixDef>
          </listPrefixDef>
       </encodingDesc>
       <profileDesc>
          <particDesc>
             <listPerson>
                <head>Speakers in URFA-012</head>
-               <person sameAs="corpus:Harran01">
-                  <name type="pseudonym">Harran01</name>
+               <person sameAs="corpus:Harran01" age="40s">
+                  <idno>Harran01</idno>
                </person>
-               <person sameAs="corpus:Harran02">
-                  <name type="pseudonym">Harran02</name>
+               <person sameAs="corpus:Harran02" age="40s">
+                  <idno>Harran02</idno>
                </person>
             </listPerson>
          </particDesc>
          <settingDesc>
-            <place sameAs="geo:harran">
-               <placeName>Harran</placeName>
-            </place>
+            <setting>
+               <placeName sameAs="geo:harran">Harran</placeName>
+            </setting>
          </settingDesc>
          <textClass>
-            <catRef target="corpus:Lentils"/>
-            <catRef target="corpus:Thistles"/>
+            <catRef scheme="vtc:datatypes.vicav" target="vtc:datatypes.vicav.ums"/>
+            <keywords scheme="corpus:subjects.shawi">
+               <term>Nature, Animals and Environment</term>
+               <term>Agriculture and Pastoralism</term>
+            </keywords>
          </textClass>
       </profileDesc>
       <revisionDesc status="done">
@@ -269,7 +277,7 @@
                   <w join="right" xml:id="URFA-012_xTok_000080" lemmaRef="dict:DShaAr.w_000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">w</w>
                   <w join="right" xml:id="URFA-012_xTok_000082" lemmaRef="dict:DShaAr.al_000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">al</w>
                   <w xml:id="URFA-012_xTok_000084" msd="coll." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.cadas_000">ʕadas</w>
-                  <w xml:id="URFA-012_xTok_000085" lemmaRef="dict:DShaAr.caad_000" xml:lang="ar-acm-x-shawi-vicav">ʕād</w>
+                  <w xml:id="URFA-012_xTok_000085" lemmaRef="dict:DShaAr.caad_002" xml:lang="ar-acm-x-shawi-vicav">ʕād</w>
                   <w join="right" xml:id="URFA-012_xTok_000086" msd="ipfv.3.pl.m." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.axad_000" rendition="rend:dashAfter">yāxḏūn</w>
                   <w xml:id="URFA-012_xTok_000088" lemmaRef="dict:DShaAr.u_000" xml:lang="ar-acm-x-shawi-vicav" msd="3.sg.m.">u</w>
                   <w join="right" xml:id="URFA-012_xTok_000089" lemmaRef="dict:DShaAr.ahal_000" msd="coll." xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">ahal</w>
@@ -288,8 +296,7 @@
                   <pc xml:id="xTok_000109">,</pc>
                   <w join="right" xml:id="URFA-012_xTok_000110" lemmaRef="dict:DShaAr.al_000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">al</w>
                   <w xml:id="URFA-012_xTok_000112" msd="coll." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.cadas_000">ʕadas</w>
-                  <w join="right" xml:id="URFA-012_xTok_000113" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.tagriiban_000">taqrīban</w>
-                  <pc xml:id="xTok_000116">,</pc>
+                  <w xml:id="URFA-012_xTok_000113" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.tagriiban_000" type="truncated" rendition="rend:ellipsisAfter">taqrīban</w>
                   <w join="right" xml:id="URFA-012_xTok_000117" lemmaRef="dict:DShaAr.al_000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">al</w>
                   <w xml:id="URFA-012_xTok_000119" msd="coll." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.cadas_000">ʕadas</w>
                   <w xml:id="URFA-012_xTok_000120" lemmaRef="dict:DShaAr.al_000" xml:lang="ar-acm-x-shawi-vicav" type="truncated" rendition="rend:ellipsisAfter">al</w>
@@ -586,7 +593,7 @@
                   <pc join="right" xml:id="xTok_000444">.</pc>
                </u>
                <spanGrp type="Translation">
-                  <span xml:lang="en" target="#URFA-012_a61" xml:id="a172">Don’t you see the pipes over there? They bring them to make irrigated fields, to irrigate the lentils with them. The water… These pipes provide water  and then they irrigate the lentils. This water is from the reservoir, water from the reservoir – this is water from the reservoir.</span>
+                  <span xml:lang="en" target="#URFA-012_a61" xml:id="a172">Don’t you see the pipes over there? They bring them to make irrigated fields, to irrigate the lentils with them. The water, these pipes provide water  and then they irrigate the lentils. This water is from the reservoir, water from the reservoir – this is water from the reservoir.</span>
                </spanGrp>
             </div>
             <div corresp="#URFA-012_a67-audio-public #URFA-012_a67-audio-master" xml:id="URFA-012_a67">
@@ -737,7 +744,7 @@
                   <pc xml:id="xTok_000592">,</pc>
                   <w join="right" xml:id="URFA-012_xTok_000593" lemmaRef="dict:DShaAr.al_000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">ač</w>
                   <w xml:id="URFA-012_xTok_000595" msd="sg." lemmaRef="dict:DShaAr.cjeel_00000" xml:lang="ar-acm-x-shawi-vicav">čēl</w>
-                  <w xml:id="URFA-012_xTok_000596" msd="ipfv.3.sg.m." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.acta_000">yaʕṭi</w>
+                  <w xml:id="URFA-012_xTok_000596" msd="ipfv.3.sg.m." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.acta_000" type="truncated" rendition="rend:ellipsisAfter">yaʕṭi</w>
                   <w xml:id="URFA-012_xTok_000597" lemmaRef="dict:DShaAr.al_002" xml:lang="ar-acm-x-shawi-vicav">al</w>
                   <w xml:id="URFA-012_xTok_000598" msd="ipfv.2.sg.m." lemmaRef="dict:DShaAr.zirac_000" xml:lang="ar-acm-x-shawi-vicav">tizraʕ</w>
                   <w join="right" xml:id="URFA-012_xTok_000599" lemmaRef="dict:DShaAr.ta_001" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">ta</w>
@@ -745,7 +752,7 @@
                   <w join="right" xml:id="URFA-012_xTok_000602" msd="sg." lemmaRef="dict:DShaAr.cjeel_00000" xml:lang="ar-acm-x-shawi-vicav">čēl</w>
                </u>
                <spanGrp type="Translation">
-                  <span xml:lang="en" target="#URFA-012_a81" xml:id="a175">With the water the yield of the lentils gets good, let’s say for 1000 sqm about… 12,000 sqm is an area, we call here čēl. The field which has an expanse of 12,000 sqm is called čēl. This čēl provides – when you sow it –let’s say a čēl, a čēl of lentils</span>
+                  <span xml:lang="en" target="#URFA-012_a81" xml:id="a175">With the water the yield of the lentils gets good, let’s say for 1000 sqm about 12,000 sqm is an area, we call here čēl. The field which has an expanse of 12,000 sqm is called čēl. This čēl provides... when you sow it, let’s say a čēl, a čēl of lentils</span>
                </spanGrp>
             </div>
             <div corresp="#URFA-012_a92-audio-public #URFA-012_a92-audio-master" xml:id="URFA-012_a92">
@@ -1004,7 +1011,7 @@
                   <w xml:id="URFA-012_xTok_000895" lemmaRef="dict:DShaAr.u_000" xml:lang="ar-acm-x-shawi-vicav" msd="3.sg.m.">u</w>
                   <w xml:id="URFA-012_xTok_000896" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.miyya_000">mītēn</w>
                   <w join="right" xml:id="URFA-012_xTok_000897" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.kiilaw_000">kīlow</w>
-                  <pc join="right" xml:id="xTok_000898">,</pc>
+                  <pc join="right" xml:id="xTok_000898">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-012_a117" xml:id="a179">Twelve cans of wheat are called čēl. You say, “How many čēl have you got?”  And the answer will be, “Hundred čēl, I’ve got hundred čēl.” According to mathematics these hundred čēl make eighteen tons and 400 kilos. Hundred čēl are 18,400 kilos. He measures them on a truck and then brings it to Urfa where they sell the wheat; as for the lentils, one čēl of lentils is 200 kilos.</span>
@@ -1208,7 +1215,7 @@
                   <w join="right" xml:id="URFA-012_xTok_001110" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.al_000" rendition="rend:dashAfter">aš</w>
                   <w xml:id="URFA-012_xTok_001112" lemmaRef="dict:DShaAr.shook_00000" msd="coll." xml:lang="ar-acm-x-shawi-vicav">šōk</w>
                   <w xml:id="URFA-012_xTok_001113" lemmaRef="dict:DShaAr.haada_000" xml:lang="ar-acm-x-shawi-vicav">hāḏa</w>
-                  <w join="right" xml:id="URFA-012_xTok_001114" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.ehniyye_000" rendition="rend:dashAfter">hnīt</w>
+                  <w join="right" xml:id="URFA-012_xTok_001114" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.hniit_000" rendition="rend:dashAfter">hnīt</w>
                   <w xml:id="URFA-012_xTok_001116" lemmaRef="dict:DShaAr.u_000" xml:lang="ar-acm-x-shawi-vicav" msd="3.sg.m.">u</w>
                   <w xml:id="URFA-012_xTok_001117" lemmaRef="dict:DShaAr.haadi_000" xml:lang="ar-acm-x-shawi-vicav">hāḏi</w>
                   <w xml:id="URFA-012_xTok_001118" lemmaRef="dict:DShaAr.bacdeen_00000" xml:lang="ar-acm-x-shawi-vicav">baʕdēn</w>
@@ -1231,7 +1238,7 @@
                   <w join="right" xml:id="URFA-012_xTok_001139" lemmaRef="dict:DShaAr.maa_000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">mā</w>
                   <w join="right" xml:id="URFA-012_xTok_001141" lemmaRef="dict:DShaAr.cjala_000" msd="ipfv.1.pl." xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">nākul</w>
                   <w xml:id="URFA-012_xTok_001143" join="right" msd="3.sg.f." lemmaRef="dict:DShaAr.ha_000" xml:lang="ar-acm-x-shawi-vicav">he</w>
-                  <pc xml:id="xTok_001144">,</pc>
+                  <pc xml:id="xTok_001144">.</pc>
                </u>
                <u xml:lang="ar-acm-x-shawi-vicav" xml:id="URFA-012_a169_u2" who="corpus:Harran01">
                   <w join="right" xml:id="URFA-012_xTok_001146" msd="ipfv.3.pl.m." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.cjala_000" rendition="rend:dashAfter">yāklūn</w>

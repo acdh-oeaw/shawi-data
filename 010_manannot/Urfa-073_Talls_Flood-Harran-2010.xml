@@ -23,8 +23,9 @@
          <publicationStmt>
             <publisher ref="https://ror.org/03anc3s24">Austrian Academy of Sciences</publisher>
             <publisher ref="https://ror.org/03prydq77">University of Vienna</publisher>
-            <distributor ref="https://ror.org/028bsh698">Austrian Center for Digital Humanities and Cultural Heritage</distributor>
+            <distributor ref="https://ror.org/028bsh698">Austrian Centre for Digital Humanities</distributor>
             <date>TODO Set publication date here</date>
+            <pubPlace>Vienna</pubPlace>
             <address>
                <addrLine>Bäckerstraße 13</addrLine>
                <addrLine>1010 Vienna</addrLine>
@@ -34,6 +35,7 @@
                <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence>
             </availability>
             <idno type="SHAWICorpusID">URFA-073</idno>
+            <idno type="teiSource">https://github.com/acdh-oeaw/shawi-data/blob/main/010_manannot/Urfa-073_Talls_Flood-Harran-2010.xml</idno>
          </publicationStmt>
          <sourceDesc>
             <recordingStmt>
@@ -64,7 +66,7 @@
       </fileDesc>
       <encodingDesc>
          <listPrefixDef>
-            <prefixDef ident="corpus" matchPattern="^(.+)$" replacementPattern="shawiCorpus.xml#$1">
+            <prefixDef ident="corpus" matchPattern="^(.+)$" replacementPattern="../103_tei_w/shawiCorpus.xml#$1">
                <p>Private URIs using the <code>teiCorpusHeader</code> prefix are pointers to any element in the <ref target="shawiCorpus.xml">SHAWI teiCorpus document</ref>.</p>
             </prefixDef>
             <prefixDef ident="share" matchPattern="^(.+)$" replacementPattern="\\share17.univie.ac.at\orientalistik\SHAWI\Recordings\*\*\$1.wav">
@@ -85,31 +87,37 @@
             <prefixDef ident="assets" matchPattern="^(.+)$" replacementPattern="https://shawi-assets.acdh.oeaw.ac.at/$1">
                <p>Private URIs using the <code>assets</code> prefix are pointers to the location of the SHAWI media assets.</p>
             </prefixDef>
+            <prefixDef ident="vtc" matchPattern="^(.+)$" replacementPattern="../vicav-library/vicav_textClasses.xml">
+               <p>Private URIs using the <code>vtc</code> prefix are pointers to the list of VICAV text classes.</p>
+            </prefixDef>
          </listPrefixDef>
       </encodingDesc>
       <profileDesc>
          <particDesc>
             <listPerson>
                <head>Speakers in URFA-073</head>
-               <person sameAs="corpus:Harran01">
-                  <name type="pseudonym">Harran01</name>
+               <person sameAs="corpus:Harran01" age="40s">
+                  <idno>Harran01</idno>
                </person>
-               <person sameAs="corpus:Harran02">
-                  <name type="pseudonym">Harran02</name>
+               <person sameAs="corpus:Harran02" age="40s">
+                  <idno>Harran02</idno>
                </person>
-               <person sameAs="corpus:Ziyara01">
-                  <name type="pseudonym">Ziyara01</name>
+               <person sameAs="corpus:Ziyara01" age="30s">
+                  <idno>Ziyara01</idno>
                </person>
             </listPerson>
          </particDesc>
          <settingDesc>
-            <place sameAs="geo:harran">
-               <placeName>Harran</placeName>
-            </place>
+            <setting>
+               <placeName sameAs="geo:harran">Harran</placeName>
+            </setting>
          </settingDesc>
          <textClass>
-            <catRef target="corpus:Flood"/>
-            <catRef target="corpus:Talls"/>
+            <catRef scheme="vtc:datatypes.vicav" target="vtc:datatypes.vicav.ums"/>
+            <keywords scheme="corpus:subjects.shawi">
+               <term>Places and Regions</term>
+               <term>Nature, Animals and Environment</term>
+            </keywords>
          </textClass>
       </profileDesc>
       <revisionDesc status="done">
@@ -139,8 +147,7 @@
             </head>
             <div corresp="#URFA-073_a1-audio-public #URFA-073_a1-audio-master" xml:id="URFA-073_a1">
                <u start="#T1" xml:lang="ar-acm-x-shawi-vicav" xml:id="URFA-073_a1_u1" who="corpus:Ziyara01">
-                  <w join="right" xml:id="URFA-073_xTok_000001" lemmaRef="dict:DShaAr.hadanne_001" xml:lang="ar-acm-x-shawi-vicav">haḏanne</w>
-                  <pc xml:id="xTok_000002">,</pc>
+                  <w xml:id="URFA-073_xTok_000001" lemmaRef="dict:DShaAr.hadanne_001" xml:lang="ar-acm-x-shawi-vicav" type="truncated">haḏanne</w>
                   <w join="right" xml:id="URFA-073_xTok_000003" lemmaRef="dict:DShaAr.al_000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">at</w>
                   <w xml:id="URFA-073_xTok_000005" lemmaRef="dict:DShaAr.tall_001" msd="sg." xml:lang="ar-acm-x-shawi-vicav">tall</w>
                   <w xml:id="URFA-073_xTok_000006" lemmaRef="dict:DShaAr.haada_000" xml:lang="ar-acm-x-shawi-vicav">hāḏa</w>
@@ -155,11 +162,11 @@
                   <w xml:id="URFA-073_xTok_000016" lemmaRef="dict:DShaAr.min_00000" xml:lang="ar-acm-x-shawi-vicav">min</w>
                </u>
                <u xml:lang="ar-acm-x-shawi-vicav" xml:id="URFA-073_a1_u2" who="corpus:Harran02">
-                  <w xml:id="URFA-073_xTok_000018" xml:lang="ar-acm-x-shawi-vicav" msd="sg." lemmaRef="dict:DShaAr.feed__000">fēḏ̣</w>
+                  <w xml:id="URFA-073_xTok_000018" xml:lang="ar-acm-x-shawi-vicav" msd="sg." lemmaRef="dict:DShaAr.feed_000">fēḏ̣</w>
                   <w xml:id="URFA-073_xTok_000019" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.nuuh_000">Nūḥ</w>
                </u>
                <u end="#T2" xml:lang="ar-acm-x-shawi-vicav" xml:id="URFA-073_a1_u3" who="corpus:Ziyara01">
-                  <w xml:id="URFA-073_xTok_000021" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.feed__000">fēḏ̣</w>
+                  <w xml:id="URFA-073_xTok_000021" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.feed_000">fēḏ̣</w>
                   <w xml:id="URFA-073_xTok_000022" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.nuuh_000">Nūḥ</w>
                   <w join="right" xml:id="URFA-073_xTok_000023" lemmaRef="dict:DShaAr.saayir_00000" msd="sg.m." xml:lang="ar-acm-x-shawi-vicav">ṣāyir</w>
                   <pc xml:id="xTok_000024">.</pc>
@@ -169,7 +176,7 @@
                      <w xml:id="URFA-073_xTok_000028" lemmaRef="dict:DShaAr.inn_000" xml:lang="ar-acm-x-shawi-vicav">in</w>
                   </seg>
                   <w xml:id="URFA-073_xTok_000029" lemmaRef="dict:DShaAr.saayir_00000" msd="sg.m." xml:lang="ar-acm-x-shawi-vicav">ṣāyir</w>
-                  <w xml:id="URFA-073_xTok_000030" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.feed__000">fēḏ̣</w>
+                  <w xml:id="URFA-073_xTok_000030" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.feed_000">fēḏ̣</w>
                   <w join="right" xml:id="URFA-073_xTok_000031" lemmaRef="dict:DShaAr.al_000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">al</w>
                   <w xml:id="URFA-073_xTok_000033" msd="pl." lemmaRef="dict:DShaAr.metrah_00000" xml:lang="ar-acm-x-shawi-vicav">maṭāriḥ</w>
                   <w xml:id="URFA-073_xTok_000034" lemmaRef="dict:DShaAr.di_000" xml:lang="ar-acm-x-shawi-vicav">ḏīye</w>
@@ -180,30 +187,28 @@
                   <pc join="right" xml:id="xTok_000040">.</pc>
                </u>
                <spanGrp type="Translation">
-                  <span xml:lang="en" target="#URFA-073_a1" xml:id="a15">These…this tell, so the old ones use to say, these (tells) are (remains) of the Flood, they originate from the Noachian flood. Once, during a flood, all these places were covered with water.</span>
+                  <span xml:lang="en" target="#URFA-073_a1" xml:id="a15">These… this tell, so the old ones use to say, these (tells) are (remains) of the Flood, they originate from the Noachian flood. Once, during a flood, all these places were covered with water.</span>
                </spanGrp>
             </div>
             <div corresp="#URFA-073_a2-audio-public #URFA-073_a2-audio-master" xml:id="URFA-073_a2">
                <u start="#T2" xml:lang="ar-acm-x-shawi-vicav" xml:id="URFA-073_a2_u1" who="corpus:Ziyara01">
                   <w join="right" xml:id="URFA-073_xTok_000041" lemmaRef="dict:DShaAr.min_00000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">m</w>
                   <w join="right" xml:id="URFA-073_xTok_000043" lemmaRef="dict:DShaAr.al_000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">al</w>
-                  <w xml:id="URFA-073_xTok_000045" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.feed__000">fēḏ̣</w>
+                  <w xml:id="URFA-073_xTok_000045" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.feed_000">fēḏ̣</w>
                   <w xml:id="URFA-073_xTok_000046" lemmaRef="dict:DShaAr.hadaak_000" xml:lang="ar-acm-x-shawi-vicav">haḏāk</w>
-                  <pc xml:id="xTok_000047">–</pc>
                </u>
                <u xml:lang="ar-acm-x-shawi-vicav" xml:id="URFA-073_a2_u2" who="corpus:Harran02">
                   <w xml:id="URFA-073_xTok_000048" xml:lang="ar-acm-x-shawi-vicav" msd="pl." lemmaRef="dict:DShaAr.suwaara_000">ṣuwāṛa</w>
                   <w xml:id="URFA-073_xTok_000049" lemmaRef="dict:DShaAr.saayir_00000" msd="sg.f." xml:lang="ar-acm-x-shawi-vicav">ṣāyre</w>
-                  <pc xml:id="xTok_000050">–</pc>
                </u>
                <u end="#T3" xml:lang="ar-acm-x-shawi-vicav" xml:id="URFA-073_a2_u3" who="corpus:Ziyara01">
                   <w xml:id="URFA-073_xTok_000051" msd="pl." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.suwaara_000">ṣuwāṛa</w>
-                  <w xml:id="URFA-073_xTok_000052" lemmaRef="dict:DShaAr.saayir_00000" msd="sg.f." xml:lang="ar-acm-x-shawi-vicav">ṣāyre</w>
-                  <pc xml:id="xTok_000053">–</pc>
+                  <w join="right" xml:id="URFA-073_xTok_000052" lemmaRef="dict:DShaAr.saayir_00000" msd="sg.f." xml:lang="ar-acm-x-shawi-vicav">ṣāyre</w>
+                  <pc xml:id="xTok_000053">,</pc>
                   <w xml:id="URFA-073_xTok_000054" lemmaRef="dict:DShaAr.w_000" xml:lang="ar-acm-x-shawi-vicav">w</w>
                   <w xml:id="URFA-073_xTok_000055" lemmaRef="dict:DShaAr.saayir_00000" msd="sg.m." xml:lang="ar-acm-x-shawi-vicav">ṣāyir</w>
                   <w join="right" xml:id="URFA-073_xTok_000056" lemmaRef="dict:DShaAr.al_000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">al</w>
-                  <w xml:id="URFA-073_xTok_000058" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.feed__000">fēḏ̣</w>
+                  <w xml:id="URFA-073_xTok_000058" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.feed_000">fēḏ̣</w>
                   <w xml:id="URFA-073_xTok_000059" lemmaRef="dict:DShaAr.haada_000" xml:lang="ar-acm-x-shawi-vicav">hāḏe</w>
                   <w join="right" xml:id="URFA-073_xTok_000060" lemmaRef="dict:DShaAr.w_000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">w</w>
                   <w join="right" xml:id="URFA-073_xTok_000062" lemmaRef="dict:DShaAr.al_000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">at</w>
@@ -303,7 +308,7 @@
                   <w xml:id="URFA-073_xTok_000156" xml:lang="ar-acm-x-shawi-vicav" msd="sg." lemmaRef="dict:DShaAr.farqli_000">farqli</w>
                   <w xml:id="URFA-073_xTok_000157" lemmaRef="dict:DShaAr.qeer_00000" xml:lang="ar-acm-x-shawi-vicav">qēr</w>
                   <w join="right" xml:id="URFA-073_xTok_000158" msd="sg." lemmaRef="dict:DShaAr.shakl_000" xml:lang="ar-acm-x-shawi-vicav">šakil</w>
-                  <pc join="right" xml:id="xTok_000159">,</pc>
+                  <pc join="right" xml:id="xTok_000159">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-073_a5" xml:id="a19">On the countryside they (still) plaster the houses with it. It becomes (hard) like (modern) plaster, like cement, because of its different structure.</span>

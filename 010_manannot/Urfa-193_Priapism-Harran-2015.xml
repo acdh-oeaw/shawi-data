@@ -43,8 +43,9 @@
          <publicationStmt>
             <publisher ref="https://ror.org/03anc3s24">Austrian Academy of Sciences</publisher>
             <publisher ref="https://ror.org/03prydq77">University of Vienna</publisher>
-            <distributor ref="https://ror.org/028bsh698">Austrian Center for Digital Humanities and Cultural Heritage</distributor>
+            <distributor ref="https://ror.org/028bsh698">Austrian Centre for Digital Humanities</distributor>
             <date>TODO Set publication date here</date>
+            <pubPlace>Vienna</pubPlace>
             <address>
                <addrLine>Bäckerstraße 13</addrLine>
                <addrLine>1010 Vienna</addrLine>
@@ -54,7 +55,11 @@
                <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence>
             </availability>
             <idno type="SHAWICorpusID">URFA-193</idno>
+            <idno type="teiSource">https://github.com/acdh-oeaw/shawi-data/blob/main/010_manannot/Urfa-193_Priapism-Harran-2015.xml</idno>
          </publicationStmt>
+         <notesStmt>
+            <note type="triggerWarning">sexual jokes</note>
+         </notesStmt>
          <sourceDesc>
             <recordingStmt>
                <recording dur-iso="03:58" type="audio">
@@ -134,7 +139,7 @@
       </fileDesc>
       <encodingDesc>
          <listPrefixDef>
-            <prefixDef ident="corpus" matchPattern="^(.+)$" replacementPattern="shawiCorpus.xml#$1">
+            <prefixDef ident="corpus" matchPattern="^(.+)$" replacementPattern="../103_tei_w/shawiCorpus.xml#$1">
                <p>Private URIs using the <code>teiCorpusHeader</code> prefix are pointers to any element in the <ref target="shawiCorpus.xml">SHAWI teiCorpus document</ref>.</p>
             </prefixDef>
             <prefixDef ident="share" matchPattern="^(.+)$" replacementPattern="\\share17.univie.ac.at\orientalistik\SHAWI\Recordings\*\*\$1.wav">
@@ -155,24 +160,30 @@
             <prefixDef ident="assets" matchPattern="^(.+)$" replacementPattern="https://shawi-assets.acdh.oeaw.ac.at/$1">
                <p>Private URIs using the <code>assets</code> prefix are pointers to the location of the SHAWI media assets.</p>
             </prefixDef>
+            <prefixDef ident="vtc" matchPattern="^(.+)$" replacementPattern="../vicav-library/vicav_textClasses.xml">
+               <p>Private URIs using the <code>vtc</code> prefix are pointers to the list of VICAV text classes.</p>
+            </prefixDef>
          </listPrefixDef>
       </encodingDesc>
       <profileDesc>
          <particDesc>
             <listPerson>
                <head>Speakers in URFA-193</head>
-               <person sameAs="corpus:Harran02">
-                  <name type="pseudonym">Harran02</name>
+               <person sameAs="corpus:Harran02" age="40s">
+                  <idno>Harran02</idno>
                </person>
             </listPerson>
          </particDesc>
          <settingDesc>
-            <place sameAs="geo:harran">
-               <placeName>Harran</placeName>
-            </place>
+            <setting>
+               <placeName sameAs="geo:harran">Harran</placeName>
+            </setting>
          </settingDesc>
          <textClass>
-            <catRef target="corpus:Priapism"/>
+            <catRef scheme="vtc:datatypes.vicav" target="vtc:datatypes.vicav.ums"/>
+            <keywords scheme="corpus:subjects.shawi">
+               <term>Health and Medicine</term>
+            </keywords>
          </textClass>
       </profileDesc>
       <revisionDesc status="done">
@@ -250,7 +261,7 @@
             </head>
             <div corresp="#URFA-193_a1-audio-public #URFA-193_a1-audio-master" xml:id="URFA-193_a1">
                <u start="#T1" end="#T2" xml:lang="ar-acm-x-shawi-vicav" xml:id="URFA-193_a1_u1" who="corpus:Harran02">
-                  <seg xml:id="Urfa-193_xSEG_000000" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.b_zimaanaat_000">
+                  <seg xml:id="URFA-193_xSEG_000000" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.b_zimaanaat_000">
                      <w join="right" xml:id="URFA-193_xTok_000001" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.b_00000" rendition="rend:dashAfter">ᵊb</w>
                      <w xml:id="URFA-193_xTok_000003" join="right" msd="pl." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.zimaan_00000">zimānāt</w>
                   </seg>
@@ -332,7 +343,7 @@
                   <w xml:id="URFA-193_xTok_000078" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.u_000" msd="3.sg.m.">u</w>
                   <w join="right" xml:id="URFA-193_xTok_000079" rendition="rend:dashAfter" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.qacjil_00000">ačl</w>
                   <w xml:id="URFA-193_xTok_000081" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.u_000" msd="3.sg.m.">u</w>
-                  <w join="right" xml:id="URFA-193_xTok_000082" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.ehniyye_000" rendition="rend:dashAfter">hnīt</w>
+                  <w join="right" xml:id="URFA-193_xTok_000082" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.hniit_000" rendition="rend:dashAfter">hnīt</w>
                   <w xml:id="URFA-193_xTok_000084" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.in_001">in</w>
                   <w join="right" xml:id="URFA-193_xTok_000085" msd="sg.f." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.zeen_00000">zēne</w>
                   <pc xml:id="xTok_000086">,</pc>
@@ -494,7 +505,7 @@
             </div>
             <div corresp="#URFA-193_a8-audio-public #URFA-193_a8-audio-master" xml:id="URFA-193_a8">
                <u start="#T15" end="#T16" xml:lang="ar-acm-x-shawi-vicav" xml:id="URFA-193_a8_u1" who="corpus:Harran02">
-                  <w xml:id="URFA-193_xTok_000236" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.lissac_00000">lissaʕ</w>
+                  <w xml:id="URFA-193_xTok_000236" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.lissac_000">lissaʕ</w>
                   <w xml:id="URFA-193_xTok_000237" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.muu_000">mū</w>
                   <w join="right" xml:id="URFA-193_xTok_000238" rendition="rend:dashAfter" msd="pl.m." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.gawwaz_00000">mǧawwzīn</w>
                   <w xml:id="URFA-193_xTok_000240" join="right" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.u_000" msd="3.sg.m.">u</w>
@@ -530,7 +541,7 @@
                   <w join="right" xml:id="URFA-193_xTok_000270" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.cala_000" rendition="rend:dashAfter">ʕa</w>
                   <w join="right" xml:id="URFA-193_xTok_000272" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.al_000" rendition="rend:dashAfter">t</w>
                   <w xml:id="URFA-193_xTok_000274" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.taxtuur_00000">taxtūr</w>
-                  <seg xml:id="URFA-193_xSEG_000000" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.yoomin_00000">
+                  <seg xml:id="URFA-193_xSEG_000008" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.yoomin_00000">
                      <w join="right" xml:id="URFA-193_xTok_000275" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.yoom_00000" rendition="rend:dashAfter">yōm</w>
                      <w xml:id="URFA-193_xTok_000277" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.inn_000">in</w>
                   </seg>
@@ -557,7 +568,7 @@
                   <w join="right" xml:id="URFA-193_xTok_000305" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.cala_000" rendition="rend:dashAfter">ʕa</w>
                   <w join="right" xml:id="URFA-193_xTok_000307" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.al_000" rendition="rend:dashAfter">t</w>
                   <w join="right" xml:id="URFA-193_xTok_000309" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.taxtuur_00000">taxtūr</w>
-                  <pc join="right" xml:id="xTok_000310">,</pc>
+                  <pc join="right" xml:id="xTok_000310">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-193_a9" xml:id="a41">He brought him to the doctor and when he had brought him there he asked for a doctor and found one. He brought him to the doctor.</span>
@@ -848,7 +859,7 @@
                   <w join="right" xml:id="URFA-193_xTok_000588" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.cala_000" rendition="rend:dashAfter">ʕa</w>
                   <w join="right" xml:id="URFA-193_xTok_000590" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.al_000" rendition="rend:dashAfter">t</w>
                   <w join="right" xml:id="URFA-193_xTok_000592" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.taxtuur_00000">taxtūr</w>
-                  <pc join="right" xml:id="xTok_000593">,</pc>
+                  <pc join="right" xml:id="xTok_000593">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-193_a18" xml:id="a50">The shepherd went around and after a week or so his penis erected again. But this time he felt ashamed and said, “I don’t go again to my father, it’s a shame. I know the doctor, so I will go to the doctor alone.</span>
@@ -898,7 +909,7 @@
                   <w xml:id="URFA-193_xTok_000636" msd="ipfv.3.sg.m." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.dagg_00001">ydugg</w>
                   <w join="right" xml:id="URFA-193_xTok_000637" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.al_000" rendition="rend:dashAfter">al</w>
                   <w join="right" xml:id="URFA-193_xTok_000639" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.baab_00000">bāb</w>
-                  <pc join="right" xml:id="xTok_000640">,</pc>
+                  <pc join="right" xml:id="xTok_000640">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-193_a20" xml:id="a52">Tsk! He went again to the doctor, he knew his house. He came and knocked the door.</span>
@@ -963,7 +974,7 @@
                   <w xml:id="URFA-193_xTok_000700" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.mithil_00000">miṯil</w>
                   <w join="right" xml:id="URFA-193_xTok_000701" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.al_000" rendition="rend:dashAfter">al</w>
                   <w join="right" xml:id="URFA-193_xTok_000703" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.casa_00000">ʕaṣa</w>
-                  <pc join="right" xml:id="xTok_000704">,</pc>
+                  <pc join="right" xml:id="xTok_000704">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-193_a22" xml:id="a54">This time his wife appeared. When the women appeared she looked and, lo and behold, his penis was erected like a stick.</span>
@@ -1050,7 +1061,7 @@
                   <w xml:id="URFA-193_xTok_000781" msd="2.sg.f." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.icj_000">ič</w>
                   <w xml:id="URFA-193_xTok_000782" xml:lang="ar-acm-x-shawi-vicav" msd="sg.f." lemmaRef="dict:DShaAr.ngid-ac_00000">minǧaḏ̣ʕe</w>
                   <w xml:id="URFA-193_xTok_000783" msd="sg.f." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.telac_00000">ṭālʕe</w>
-                  <w join="right" xml:id="URFA-193_xTok_000784" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.ehniyye_000" rendition="rend:dashAfter">hnīt</w>
+                  <w join="right" xml:id="URFA-193_xTok_000784" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.hniit_000" rendition="rend:dashAfter">hnīt</w>
                   <w xml:id="URFA-193_xTok_000786" msd="3.sg.f." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.ha_000">he</w>
                   <w join="right" xml:id="URFA-193_xTok_000787" msd="sg.f." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.gaal_001">gāyle</w>
                   <pc xml:id="xTok_000788">:</pc>
@@ -1063,7 +1074,7 @@
                   <w join="right" xml:id="URFA-193_xTok_000797" msd="imp.2.sg.m." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.hatt_00000" rendition="rend:dashAfter">ḥuṭṭ</w>
                   <w xml:id="URFA-193_xTok_000799" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.ha_000" msd="3.sg.f.">ha</w>
                   <w join="right" xml:id="URFA-193_xTok_000800" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.heene_000">hēne</w>
-                  <pc join="right" xml:id="xTok_000801">,</pc>
+                  <pc join="right" xml:id="xTok_000801">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-193_a25" xml:id="a57">As soon as he had entered, the women pulled off her trousers, laid down and her thingy appeared. She said, “Bring your stick and put it here!</span>
@@ -1328,7 +1339,9 @@
                   <w join="right" xml:id="URFA-193_xTok_001062" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.al_000" rendition="rend:dashAfter">al</w>
                   <w xml:id="URFA-193_xTok_001064" join="right" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.caafiye_000">ʕāfye</w>
                   <pc xml:id="xTok_001065">!</pc>
-                  <w join="right" xml:id="URFA-193_xTok_001066" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.hahaha_000">hahahaha</w>
+                  <vocal who="corpus:Harran02">
+                     <desc>Laughing</desc>
+                  </vocal>
                   <pc join="right" xml:id="xTok_001067">!</pc>
                </u>
                <spanGrp type="Translation">

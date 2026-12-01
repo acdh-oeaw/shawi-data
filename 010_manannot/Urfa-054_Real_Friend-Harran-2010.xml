@@ -31,8 +31,9 @@
          <publicationStmt>
             <publisher ref="https://ror.org/03anc3s24">Austrian Academy of Sciences</publisher>
             <publisher ref="https://ror.org/03prydq77">University of Vienna</publisher>
-            <distributor ref="https://ror.org/028bsh698">Austrian Center for Digital Humanities and Cultural Heritage</distributor>
+            <distributor ref="https://ror.org/028bsh698">Austrian Centre for Digital Humanities</distributor>
             <date>TODO Set publication date here</date>
+            <pubPlace>Vienna</pubPlace>
             <address>
                <addrLine>Bäckerstraße 13</addrLine>
                <addrLine>1010 Vienna</addrLine>
@@ -42,6 +43,7 @@
                <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence>
             </availability>
             <idno type="SHAWICorpusID">URFA-054</idno>
+            <idno type="teiSource">https://github.com/acdh-oeaw/shawi-data/blob/main/010_manannot/Urfa-054_Real_Friend-Harran-2010.xml</idno>
          </publicationStmt>
          <sourceDesc>
             <recordingStmt>
@@ -120,7 +122,7 @@
       </fileDesc>
       <encodingDesc>
          <listPrefixDef>
-            <prefixDef ident="corpus" matchPattern="^(.+)$" replacementPattern="shawiCorpus.xml#$1">
+            <prefixDef ident="corpus" matchPattern="^(.+)$" replacementPattern="../103_tei_w/shawiCorpus.xml#$1">
                <p>Private URIs using the <code>teiCorpusHeader</code> prefix are pointers to any element in the <ref target="shawiCorpus.xml">SHAWI teiCorpus document</ref>.</p>
             </prefixDef>
             <prefixDef ident="share" matchPattern="^(.+)$" replacementPattern="\\share17.univie.ac.at\orientalistik\SHAWI\Recordings\*\*\$1.wav">
@@ -141,27 +143,33 @@
             <prefixDef ident="assets" matchPattern="^(.+)$" replacementPattern="https://shawi-assets.acdh.oeaw.ac.at/$1">
                <p>Private URIs using the <code>assets</code> prefix are pointers to the location of the SHAWI media assets.</p>
             </prefixDef>
+            <prefixDef ident="vtc" matchPattern="^(.+)$" replacementPattern="../vicav-library/vicav_textClasses.xml">
+               <p>Private URIs using the <code>vtc</code> prefix are pointers to the list of VICAV text classes.</p>
+            </prefixDef>
          </listPrefixDef>
       </encodingDesc>
       <profileDesc>
          <particDesc>
             <listPerson>
                <head>Speakers in URFA-054</head>
-               <person sameAs="corpus:Harran01">
-                  <name type="pseudonym">Harran01</name>
+               <person sameAs="corpus:Harran01" age="40s">
+                  <idno>Harran01</idno>
                </person>
-               <person sameAs="corpus:Harran02">
-                  <name type="pseudonym">Harran02</name>
+               <person sameAs="corpus:Harran02" age="40s">
+                  <idno>Harran02</idno>
                </person>
             </listPerson>
          </particDesc>
          <settingDesc>
-            <place sameAs="geo:harran">
-               <placeName>Harran</placeName>
-            </place>
+            <setting>
+               <placeName sameAs="geo:harran">Harran</placeName>
+            </setting>
          </settingDesc>
          <textClass>
-            <catRef target="corpus:RealFriend"/>
+            <catRef scheme="vtc:datatypes.vicav" target="vtc:datatypes.vicav.ums"/>
+            <keywords scheme="corpus:subjects.shawi">
+               <term>People and Roles</term>
+            </keywords>
          </textClass>
       </profileDesc>
       <revisionDesc status="done">
@@ -287,7 +295,7 @@
                   <pc xml:id="xTok_000068">?</pc>
                   <pc xml:id="xTok_000069">–</pc>
                   <w xml:id="URFA-054_xTok_000070" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.axar_000">uxṛa</w>
-                  <w xml:id="URFA-054_xTok_000071" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.caad_000">ʕād</w>
+                  <w xml:id="URFA-054_xTok_000071" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.caad_002">ʕād</w>
                   <w join="right" xml:id="URFA-054_xTok_000072" xml:lang="ar-acm-x-shawi-vicav" msd="sg." lemmaRef="dict:DShaAr.sadiig_00000" rendition="rend:dashAfter">ṣadīǧ</w>
                   <w join="right" xml:id="URFA-054_xTok_000074" msd="1.sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.i_000">i</w>
                   <pc join="right" xml:id="xTok_000075">.</pc>
@@ -841,7 +849,7 @@
                   <w xml:id="URFA-054_xTok_000606" msd="1.sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.i_000">ni</w>
                   <w join="right" xml:id="URFA-054_xTok_000607" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.cala_000" rendition="rend:dashAfter">ʕalē</w>
                   <w join="right" xml:id="URFA-054_xTok_000609" msd="2.sg.m." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.ak_000">k</w>
-                  <pc join="right" xml:id="xTok_000610">,</pc>
+                  <pc join="right" xml:id="xTok_000610">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-054_a19" xml:id="a50">He went to his house and said, “Peace be upon you!” He replied, “And upon you peace!" He then said, “Uncle, I am the son of so-and-so and my father has sent me to you.</span>
@@ -1141,7 +1149,7 @@
                   <w xml:id="URFA-054_xTok_000902" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.cala_000">ʕala</w>
                   <w join="right" xml:id="URFA-054_xTok_000903" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.walad_000" rendition="rend:dashAfter">wlēd</w>
                   <w join="right" xml:id="URFA-054_xTok_000905" msd="1.sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.i_000">i</w>
-                  <pc join="right" xml:id="xTok_000906">,</pc>
+                  <pc join="right" xml:id="xTok_000906">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-054_a28" xml:id="a59">The police asked, “Hey, where is the one you killed?” He replied, “Sir, I did this for my son.</span>

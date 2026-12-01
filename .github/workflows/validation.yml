@@ -13,18 +13,19 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           path: main
+          submodules: recursive
       - name: Checkout gh_pages
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           ref: gh_pages
           path: gh_pages
-      - name: Get python 3.13
+      - name: Get python 3.14
         uses: actions/setup-python@v6
         with:
-          python-version: '3.13'
+          python-version: '3.14'
           cache: "pipenv"
       - name: Validate Corpus files and Dictionary
         run: |

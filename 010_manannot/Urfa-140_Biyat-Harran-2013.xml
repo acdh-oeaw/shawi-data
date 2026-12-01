@@ -43,8 +43,9 @@
          <publicationStmt>
             <publisher ref="https://ror.org/03anc3s24">Austrian Academy of Sciences</publisher>
             <publisher ref="https://ror.org/03prydq77">University of Vienna</publisher>
-            <distributor ref="https://ror.org/028bsh698">Austrian Center for Digital Humanities and Cultural Heritage</distributor>
+            <distributor ref="https://ror.org/028bsh698">Austrian Centre for Digital Humanities</distributor>
             <date>TODO Set publication date here</date>
+            <pubPlace>Vienna</pubPlace>
             <address>
                <addrLine>Bäckerstraße 13</addrLine>
                <addrLine>1010 Vienna</addrLine>
@@ -54,6 +55,7 @@
                <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence>
             </availability>
             <idno type="SHAWICorpusID">URFA-140</idno>
+            <idno type="teiSource">https://github.com/acdh-oeaw/shawi-data/blob/main/010_manannot/Urfa-140_Biyat-Harran-2013.xml</idno>
          </publicationStmt>
          <sourceDesc>
             <recordingStmt>
@@ -94,7 +96,7 @@
       </fileDesc>
       <encodingDesc>
          <listPrefixDef>
-            <prefixDef ident="corpus" matchPattern="^(.+)$" replacementPattern="shawiCorpus.xml#$1">
+            <prefixDef ident="corpus" matchPattern="^(.+)$" replacementPattern="../103_tei_w/shawiCorpus.xml#$1">
                <p>Private URIs using the <code>teiCorpusHeader</code> prefix are pointers to any element in the <ref target="shawiCorpus.xml">SHAWI teiCorpus document</ref>.</p>
             </prefixDef>
             <prefixDef ident="share" matchPattern="^(.+)$" replacementPattern="\\share17.univie.ac.at\orientalistik\SHAWI\Recordings\*\*\$1.wav">
@@ -115,30 +117,36 @@
             <prefixDef ident="assets" matchPattern="^(.+)$" replacementPattern="https://shawi-assets.acdh.oeaw.ac.at/$1">
                <p>Private URIs using the <code>assets</code> prefix are pointers to the location of the SHAWI media assets.</p>
             </prefixDef>
+            <prefixDef ident="vtc" matchPattern="^(.+)$" replacementPattern="../vicav-library/vicav_textClasses.xml">
+               <p>Private URIs using the <code>vtc</code> prefix are pointers to the list of VICAV text classes.</p>
+            </prefixDef>
          </listPrefixDef>
       </encodingDesc>
       <profileDesc>
          <particDesc>
             <listPerson>
                <head>Speakers in URFA-140</head>
-               <person sameAs="corpus:Harran01">
-                  <name type="pseudonym">Harran01</name>
+               <person sameAs="corpus:Harran01" age="50s">
+                  <idno>Harran01</idno>
                </person>
-               <person sameAs="corpus:Harran02">
-                  <name type="pseudonym">Harran02</name>
+               <person sameAs="corpus:Harran02" age="40s">
+                  <idno>Harran02</idno>
                </person>
-               <person sameAs="corpus:Harran03">
-                  <name type="pseudonym">Harran03</name>
+               <person sameAs="corpus:Harran03" age="30s">
+                  <idno>Harran03</idno>
                </person>
             </listPerson>
          </particDesc>
          <settingDesc>
-            <place sameAs="geo:harran">
-               <placeName>Harran</placeName>
-            </place>
+            <setting>
+               <placeName sameAs="geo:harran">Harran</placeName>
+            </setting>
          </settingDesc>
          <textClass>
-            <catRef target="corpus:Biyat"/>
+            <catRef scheme="vtc:datatypes.vicav" target="vtc:datatypes.vicav.ums"/>
+            <keywords scheme="corpus:subjects.shawi">
+               <term>Supernatural, Magic and Omens</term>
+            </keywords>
          </textClass>
       </profileDesc>
       <revisionDesc status="done">
@@ -203,7 +211,7 @@
                   <w join="right" xml:id="URFA-140_xTok_000032" lemmaRef="dict:DShaAr.il_00000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">l</w>
                   <w xml:id="URFA-140_xTok_000034" msd="3.sg.f." lemmaRef="dict:DShaAr.ha_000" xml:lang="ar-acm-x-shawi-vicav">he</w>
                   <w join="right" xml:id="URFA-140_xTok_000035" lemmaRef="dict:DShaAr.haa_000" xml:lang="ar-acm-x-shawi-vicav">hā</w>
-                  <pc join="right" xml:id="xTok_000036">,</pc>
+                  <pc join="right" xml:id="xTok_000036">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-140_a1" xml:id="a25">biyāt is, let’s say, if a woman wants to have children, but, let’s say, she (always) loses them, they die (before birth).</span>
@@ -267,7 +275,7 @@
                   <w join="right" xml:id="URFA-140_xTok_000095" lemmaRef="dict:DShaAr.cala_000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">ʕa</w>
                   <w join="right" xml:id="URFA-140_xTok_000097" lemmaRef="dict:DShaAr.al_000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">š</w>
                   <w join="right" xml:id="URFA-140_xTok_000099" lemmaRef="dict:DShaAr.sheex_000" msd="sg." xml:lang="ar-acm-x-shawi-vicav">šēx</w>
-                  <pc join="right" xml:id="xTok_000100">,</pc>
+                  <pc join="right" xml:id="xTok_000100">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-140_a3" xml:id="a27">These go to the sheikh, to a sheikh who makes the biyāt .Let’s say one who has no (kids) tells the sheikh (her problem).</span>
@@ -301,7 +309,7 @@
                   <w xml:id="URFA-140_xTok_000134" lemmaRef="dict:DShaAr.yacni_000" xml:lang="ar-acm-x-shawi-vicav">yaʕni</w>
                   <w xml:id="URFA-140_xTok_000135" xml:lang="tr-x-shawi-vicav">kullanılmış</w>
                   <w join="right" xml:id="URFA-140_xTok_000136" xml:lang="tr-x-shawi-vicav">eşyası</w>
-                  <pc join="right" xml:id="xTok_000137">,</pc>
+                  <pc join="right" xml:id="xTok_000137">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-140_a4" xml:id="a28">He says, “Give me a piece from your cloth!” What means ʕabag? ʕabag is what is worn, garment, what is worn all the time, I mean things that she has used.</span>
@@ -420,7 +428,7 @@
                   <w xml:id="URFA-140_xTok_000252" lemmaRef="dict:DShaAr.raas_000" msd="sg." xml:lang="ar-acm-x-shawi-vicav">rās</w>
                   <w join="right" xml:id="URFA-140_xTok_000253" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.al_000" rendition="rend:dashAfter">aš</w>
                   <w join="right" xml:id="URFA-140_xTok_000255" lemmaRef="dict:DShaAr.sheex_000" msd="sg." xml:lang="ar-acm-x-shawi-vicav">šēx</w>
-                  <pc join="right" xml:id="xTok_000256">,</pc>
+                  <pc join="right" xml:id="xTok_000256">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-140_a8" xml:id="a32">Some of them also do it (by bringing it) to the sheikh’s wife who puts it secretly under the sheikh’s head.</span>
@@ -445,7 +453,7 @@
                   <w join="right" xml:id="URFA-140_xTok_000273" lemmaRef="dict:DShaAr.b_00000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">b</w>
                   <w join="right" xml:id="URFA-140_xTok_000275" lemmaRef="dict:DShaAr.al_000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">al</w>
                   <w join="right" xml:id="URFA-140_xTok_000277" xml:lang="ar-acm-x-shawi-vicav" msd="sg." lemmaRef="dict:DShaAr.flaan_000">flāne</w>
-                  <pc join="right" xml:id="xTok_000278">,</pc>
+                  <pc join="right" xml:id="xTok_000278">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-140_a9" xml:id="a33">Then he says “Hey, I dreamt of this and that.” He wakes up in the morning and says “I dreamt of the woman so-and-so.”</span>
@@ -530,7 +538,7 @@
                   <pc xml:id="xTok_000356">?</pc>
                   <w xml:id="URFA-140_xTok_000357" xml:lang="tr-x-shawi-vicav">šey</w>
                   <w xml:id="URFA-140_xTok_000358" xml:lang="tr-x-shawi-vicav">almak</w>
-                  <w xml:id="URFA-140_xTok_000359" lemmaRef="dict:DShaAr.haa_000" xml:lang="ar-acm-x-shawi-vicav">ha</w>
+                  <w xml:id="URFA-140_xTok_000359" lemmaRef="dict:DShaAr.haa_000" xml:lang="ar-acm-x-shawi-vicav" type="truncated" rendition="rend:ellipsisAfter">ha</w>
                   <w join="right" xml:id="URFA-140_xTok_000360" lemmaRef="dict:DShaAr.ta_001" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">ta</w>
                   <w xml:id="URFA-140_xTok_000362" msd="ipfv.1.pl." lemmaRef="dict:DShaAr.gaal_001" xml:lang="ar-acm-x-shawi-vicav">ngūl</w>
                   <w xml:id="URFA-140_xTok_000363" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.ii_00000">ē</w>

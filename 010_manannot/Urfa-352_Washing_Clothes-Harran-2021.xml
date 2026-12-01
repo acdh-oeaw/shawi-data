@@ -43,8 +43,9 @@
          <publicationStmt>
             <publisher ref="https://ror.org/03anc3s24">Austrian Academy of Sciences</publisher>
             <publisher ref="https://ror.org/03prydq77">University of Vienna</publisher>
-            <distributor ref="https://ror.org/028bsh698">Austrian Center for Digital Humanities and Cultural Heritage</distributor>
+            <distributor ref="https://ror.org/028bsh698">Austrian Centre for Digital Humanities</distributor>
             <date>TODO Set publication date here</date>
+            <pubPlace>Vienna</pubPlace>
             <address>
                <addrLine>Bäckerstraße 13</addrLine>
                <addrLine>1010 Vienna</addrLine>
@@ -54,6 +55,7 @@
                <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence>
             </availability>
             <idno type="SHAWICorpusID">URFA-352</idno>
+            <idno type="teiSource">https://github.com/acdh-oeaw/shawi-data/blob/main/010_manannot/Urfa-352_Washing_Clothes-Harran-2021.xml</idno>
          </publicationStmt>
          <sourceDesc>
             <recordingStmt>
@@ -144,7 +146,7 @@
       </fileDesc>
       <encodingDesc>
          <listPrefixDef>
-            <prefixDef ident="corpus" matchPattern="^(.+)$" replacementPattern="shawiCorpus.xml#$1">
+            <prefixDef ident="corpus" matchPattern="^(.+)$" replacementPattern="../103_tei_w/shawiCorpus.xml#$1">
                <p>Private URIs using the <code>teiCorpusHeader</code> prefix are pointers to any element in the <ref target="shawiCorpus.xml">SHAWI teiCorpus document</ref>.</p>
             </prefixDef>
             <prefixDef ident="share" matchPattern="^(.+)$" replacementPattern="\\share17.univie.ac.at\orientalistik\SHAWI\Recordings\*\*\$1.wav">
@@ -165,27 +167,33 @@
             <prefixDef ident="assets" matchPattern="^(.+)$" replacementPattern="https://shawi-assets.acdh.oeaw.ac.at/$1">
                <p>Private URIs using the <code>assets</code> prefix are pointers to the location of the SHAWI media assets.</p>
             </prefixDef>
+            <prefixDef ident="vtc" matchPattern="^(.+)$" replacementPattern="../vicav-library/vicav_textClasses.xml">
+               <p>Private URIs using the <code>vtc</code> prefix are pointers to the list of VICAV text classes.</p>
+            </prefixDef>
          </listPrefixDef>
       </encodingDesc>
       <profileDesc>
          <particDesc>
             <listPerson>
                <head>Speakers in URFA-352</head>
-               <person sameAs="corpus:Harran01">
-                  <name type="pseudonym">Harran01</name>
+               <person sameAs="corpus:Harran01" age="50s">
+                  <idno>Harran01</idno>
                </person>
-               <person sameAs="corpus:Harran03">
-                  <name type="pseudonym">Harran03</name>
+               <person sameAs="corpus:Harran03" age="40s">
+                  <idno>Harran03</idno>
                </person>
             </listPerson>
          </particDesc>
          <settingDesc>
-            <place sameAs="geo:harran">
-               <placeName>Harran</placeName>
-            </place>
+            <setting>
+               <placeName sameAs="geo:harran">Harran</placeName>
+            </setting>
          </settingDesc>
          <textClass>
-            <catRef target="corpus:WashingClothes"/>
+            <catRef scheme="vtc:datatypes.vicav" target="vtc:datatypes.vicav.ums"/>
+            <keywords scheme="corpus:subjects.shawi">
+               <term>Housing, Settlements and Infrastructure</term>
+            </keywords>
          </textClass>
       </profileDesc>
       <revisionDesc status="done">
@@ -681,7 +689,7 @@
                   <pc join="right" xml:id="xTok_000405">:</pc>
                </u>
                <spanGrp type="Translation">
-                  <span xml:lang="en" target="#URFA-352_a14" xml:id="a51">We would gather firewood when it rained, when it was winter. We would go and collect firewood; and my mother would tell us,</span>
+                  <span xml:lang="en" target="#URFA-352_a14" xml:id="a51">We would gather firewood when it rained, when it was winter. We would go and collect firewood; and my mother would tell us:</span>
                </spanGrp>
             </div>
             <div corresp="#URFA-352_a15-audio-public #URFA-352_a15-audio-master" xml:id="URFA-352_a15">
@@ -710,7 +718,7 @@
                   <w xml:id="URFA-352_xTok_000429" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.u_000" msd="3.sg.m.">u</w>
                   <w xml:id="URFA-352_xTok_000430" msd="ipfv.1.pl." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.saawa_001">nsāwi</w>
                   <w join="right" xml:id="URFA-352_xTok_000431" lemmaRef="dict:DShaAr.hadaan_000" xml:lang="ar-acm-x-shawi-vicav" msd="pl.">ḥaḏ̣ān</w>
-                  <pc join="right" xml:id="xTok_000432">,</pc>
+                  <pc join="right" xml:id="xTok_000432">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-352_a15" xml:id="a52">“Spread the firewood under the sun!” We would spread it out when it was winter, so it would dry, and then we would move it and gather it into bundles.</span>
@@ -1262,7 +1270,7 @@
                <u start="#T64" end="#T65" xml:lang="ar-acm-x-shawi-vicav" xml:id="URFA-352_a36_u1" who="corpus:Harran03">
                   <w xml:id="URFA-352_xTok_000913" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.maa_min_00000">māmin</w>
                   <w xml:id="URFA-352_xTok_000914" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.qeer_001">qēr</w>
-                  <seg xml:id="Urfa-352_xSEG_000000" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.as_saabuun_al__000">
+                  <seg xml:id="URFA-352_xSEG_000004" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.as_saabuun_al__000">
                      <w join="right" xml:id="URFA-352_xTok_000915" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.al_000" rendition="rend:dashAfter">aṣ</w>
                      <w xml:id="URFA-352_xTok_000917" msd="coll." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.saabuun_000">ṣābūn</w>
                      <w join="right" xml:id="URFA-352_xTok_000918" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.al_000" rendition="rend:dashAfter">al</w>

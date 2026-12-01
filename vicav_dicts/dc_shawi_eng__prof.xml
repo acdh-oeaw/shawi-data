@@ -484,6 +484,21 @@ Example (Fr):      cit[@type="example"]/cit[@type="translation"][@xml:lang="fr"]
     <xsl:template match="tei:div/@*"/>
 </xsl:stylesheet>
 </entryStyle>
+<redactForPublishing>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:tei="http://www.tei-c.org/ns/1.0" version="1.0">
+  <xsl:template match="/">
+    <xsl:apply-templates/>
+  </xsl:template>
+  
+  <xsl:template match="tei:note"/><!-- remove -->
+  
+  <xsl:template match="@*|*|processing-instruction()|comment()">
+    <xsl:copy>
+      <xsl:apply-templates select="*|@*|text()|processing-instruction()|comment()"/>
+    </xsl:copy>
+  </xsl:template>
+</xsl:stylesheet>
+</redactForPublishing>
 <entryTemplates>//*********************************************************//
 //* ENTRY (lemma) - TEMPLATE ******************************//
 //*********************************************************//
@@ -981,16 +996,59 @@ z# = ž   //zhe alternative
 <queryTemplate label="ft_all">
    declare namespace tei = 'http://www.tei-c.org/ns/1.0';
    declare variable $__db__ external;
-   collection($__db__)//tei:entry[.//@value = "released"]/.//node()[text() contains text "{subQuery}" using wildcards] | 
-   collection($__db__)//tei:cit[.//@value = "released"][.//@value = "released"][@type='example']//tei:quote[text() contains text "{subQuery}" using wildcards]
+   collection($__db__)//tei:entry[(.//*:fs[@type='change']/*[@name='status']/*/@value)[last()] = "released"]//node()[text() contains text "{subQuery}" using wildcards] | 
+   collection($__db__)//tei:cit[@type='example'][.//tei:quote[text() contains text "{subQuery}" using wildcards]]/@xml:id!db:attribute($__db__,("#"||.))/ancestor::tei:entry[(.//*:fs[@type='change']/*[@name='status']/*/@value)[last()] = "released"]
 </queryTemplate>
+
+<indexTemplate label="ft_all">
+   declare namespace tei = 'http://www.tei-c.org/ns/1.0';
+   declare variable $__db__ external;
+   distinct-values((
+     collection($__db__)//tei:entry[(.//*:fs[@type='change']/*[@name='status']/*/@value)[last()] = "released"]//text() |
+     collection($__db__)//tei:cit[@type='example' and exists(db:attribute($__db__,("#"||@xml:id))/ancestor::tei:entry[(.//*:fs[@type='change']/*[@name='status']/*/@value)[last()] = "released"])]//tei:quote/text())!
+     normalize-space(.)!
+     tokenize(., "[ ,.;:!?„“’‘()/]")
+     [not(. = ('', ' '))]
+   )
+</indexTemplate>
 
 <queryTemplate label="ft_all_complete" type="complete">
    declare namespace tei = 'http://www.tei-c.org/ns/1.0';
    declare variable $__db__ external;
    collection($__db__)//tei:entry/.//node()[text() contains text "{subQuery}" using wildcards] | 
-   collection($__db__)//tei:cit[@type='example']/tei:quote[text() contains text "{subQuery}" using wildcards]
+   collection($__db__)//tei:cit[@type='example'][.//tei:quote[text() contains text "{subQuery}" using wildcards]]/@xml:id!db:attribute($__db__,("#"||.))/ancestor::tei:entry
 </queryTemplate>
+
+<indexTemplate label="ft_all_complete">
+   declare namespace tei = 'http://www.tei-c.org/ns/1.0';
+   declare variable $__db__ external;
+   distinct-values((
+     collection("dc_shawi_eng")//tei:entry//text() |
+     collection("dc_shawi_eng")//tei:cit[@type='example']//tei:quote/text())!
+     normalize-space(.)!
+     tokenize(., "[ ,.;:!?„“’‘()/]")
+     [not(. = ('', ' '))]
+   )
+</indexTemplate>
+
+<queryTemplate label="ft_all_exact" type="complete">
+   declare namespace tei = 'http://www.tei-c.org/ns/1.0';
+   declare variable $__db__ external;
+   collection($__db__)//tei:entry/.//node()[text() contains text "{subQuery}" using wildcards using diacritics sensitive using case sensitive] | 
+   collection($__db__)//tei:cit[@type='example'][.//tei:quote[text() contains text "{subQuery}" using wildcards using diacritics sensitive using case sensitive]]/@xml:id!db:attribute($__db__,("#"||.))/ancestor::tei:entry
+</queryTemplate>
+
+<indexTemplate label="ft_all_exact">
+   declare namespace tei = 'http://www.tei-c.org/ns/1.0';
+   declare variable $__db__ external;
+   distinct-values((
+     collection("dc_shawi_eng")//tei:entry//text() |
+     collection("dc_shawi_eng")//tei:cit[@type='example']//tei:quote/text())!
+     normalize-space(.)!
+     tokenize(., "[ ,.;:!?„“’‘()/]")
+     [not(. = ('', ' '))]
+   )
+</indexTemplate>
 
 <queryTemplate label="ft_lem">
    declare namespace tei = 'http://www.tei-c.org/ns/1.0';
@@ -1022,9 +1080,19 @@ z# = ž   //zhe alternative
 <queryTemplate label="ft_ex">
    declare namespace tei = 'http://www.tei-c.org/ns/1.0';
    declare variable $__db__ external;
-   collection($__db__)//tei:cit[@type='example']/tei:quote[text() contains text "{subQuery}" using wildcards] |
-   collection($__db__)//tei:cit[@type='example']/tei:cit/tei:quote[text() contains text "{subQuery}" using wildcards]  
-</queryTemplate>                                                       
+   collection($__db__)//tei:cit[@type='example'][.//tei:quote[text() contains text "{subQuery}" using wildcards]]/@xml:id!db:attribute($__db__,("#"||.))/ancestor::tei:entry[(.//*:fs[@type='change']/*[@name='status']/*/@value)[last()] = "released"]
+</queryTemplate>
+
+<indexTemplate label="ft_ex">
+   declare namespace tei = 'http://www.tei-c.org/ns/1.0';
+   declare variable $__db__ external;
+   distinct-values((
+     collection($__db__)//tei:cit[@type='example' and exists(db:attribute($__db__,("#"||@xml:id))/ancestor::tei:entry[(.//*:fs[@type='change']/*[@name='status']/*/@value)[last()] = "released"])]//tei:quote/text())!
+     normalize-space(.)!
+     tokenize(., "[ ,.;:!?„“’‘()/]")
+     [not(. = ('', ' '))]
+   )
+</indexTemplate>                                                       
                                                      
 </queryTemplates>
 <requestContentType>application/xml</requestContentType>
@@ -1041,4 +1109,7 @@ note,orth,p,per,pos,quote,number,subc,text,tns,usg,user</singleNLElements>
 <tempPath>C:\dicttemp</tempPath>
 <tieTo/>
 <URLtemplate/>
-<urlTemplates/></profile>
+<urlTemplates/>
+<!-- blach arrows for dictionary search results -->
+<searchHitMarker><left>&#x2bc8;</left><right>&#x2bc7;</right></searchHitMarker>
+</profile>

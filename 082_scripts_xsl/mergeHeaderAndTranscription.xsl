@@ -24,8 +24,12 @@
     <xsl:variable name="pathSegs" select="tokenize(base-uri($input),'[/_]')"/>
     <xsl:variable name="recordingID" select="$IDcandidates[some $x in $pathSegs satisfies lower-case($x) = lower-case(.)]"/>
     <xsl:variable name="teiHeaderFromCorpus" select="$recordingID/ancestor::tei:teiHeader" as="element(tei:teiHeader)?"/>
+    <xsl:variable name="filenamePattern" select="'^ELAN_Urfa-\d{3}[a-z]?_[\w_]+-Harran-\d{4}\.xml$'"/>
     
     <xsl:template match="/">
+        <xsl:if test="not(matches(tokenize(base-uri($input),'/')[last()], $filenamePattern))">
+            <xsl:message terminate="yes"><xsl:value-of select="tokenize(base-uri($input),'/')[last()]"/> - File name has not the correct format</xsl:message>
+        </xsl:if>
         <xsl:if test="normalize-space($recordingID) = ''">
             <xsl:message select="concat('$input=',base-uri($input))"/>
             <xsl:message select="concat('$pathToCorpusDoc=',$pathToCorpusDoc)"/>
@@ -117,7 +121,7 @@
         <xsl:variable name="num">
             <xsl:number level="any" from="tei:annotationBlock" count="tei:u" format="1"/>
         </xsl:variable>
-        <u xml:lang="ar-acm-x-shawi-vicav" xml:id="{concat($recordingID,'_',../@xml:id,'_u', $num)}" who="{concat('#', ../@who)}">
+        <u xml:lang="ar-acm-x-shawi-vicav" xml:id="{concat($recordingID,'_',../@xml:id,'_u', $num)}" who="{../@who}">
           <xsl:apply-templates select="tei:seg"/>
           <media mimeType="audio/mp3" url="publicAssets:{$recordingID}/{concat($recordingID,'_',../@xml:id)}.mp3"></media>
           <media mimeType="audio/wav" url="arche:{$recordingID}/{concat($recordingID,'_',../@xml:id)}.wav"></media>
@@ -128,6 +132,14 @@
         <xsl:apply-templates select="node()"/>
     </xsl:template>
     
+<xsl:template match="tei:spanGrp">
+    <spanGrp>
+        <xsl:apply-templates select="@* except @type"/>
+        <xsl:attribute name="type">Translation</xsl:attribute>
+        <xsl:apply-templates/>
+    </spanGrp>
+</xsl:template>
+
     <xsl:template match="tei:span">
         <span xml:lang="en" target="{concat('#', $recordingID,'_',substring(@target, 2))}">
             <xsl:apply-templates select="@* except @target|node()"/>

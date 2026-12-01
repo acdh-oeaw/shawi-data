@@ -1,75 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <projectConfig id="vicav_config_shawi">
-	<title>SHAWI</title>
-	<logo>shawi</logo>
-	<icon>/shawi/marker-icon.png</icon>
-	<map>
-		<zoom>6</zoom>
-		<center><lat>36.25313319699069</lat><lng>37.56820810215787</lng></center>
-	</map>
-	<frontpage method="samples"></frontpage>
+  <title>SHAWI</title>
+  <logo>shawi</logo>
+  <icon>/shawi/marker-icon.png</icon>
+  <funder>
+    <logoID>FWF</logoID>
+    <text>This research was funded in whole or in part by the Austrian Science Fund (FWF) 10.55776/P33574</text>
+    <funderLink>https://doi.org/10.55776/P33574</funderLink>
+  </funder>
+  <partner>
+   <logoID>UniVie</logoID>
+   <text>Institut für Orientalistik der Universität Wien</text>
+   <partnerLink>https://ucrisportal.univie.ac.at/de/projects/die-arabischen-dialekte-des-shawi-typs</partnerLink>
+  </partner>
+  <map>
+    <zoom>6</zoom>
+    <center><lat>36.25313319699069</lat><lng>37.56820810215787</lng></center>
+  </map>
+  <frontpage>
+    <item xml:id="shawiAbout" target="shawi.paratexts.about" type="Text">The Shawi Project</item>
+  </frontpage>
 	<menu>
 		<main>
 			<dropdown xml:id="dropdown01" title="About">
-				<item xml:id="shawiAbout" target="shawi.paratexts.about" type="vicavTexts">About</item>
-				<item xml:id="shawiTeam" target="shawi.paratexts.team" type="vicavTexts">Team</item>
-				<item xml:id="shawiNews" target="shawi.paratexts.news" type="vicavTexts">News</item>
+				<item xml:id="shawiAbout" target="shawi.paratexts.about" type="Text">The Shawi Project</item>
+				<item xml:id="shawiTeam" target="shawi.paratexts.team" type="Text">Team</item>
+        <item xml:id="shawiTeam" target="shawi.paratexts.contributors" type="Text">Contributors</item>
 			</dropdown>
-			<dropdown xml:id="dropdown02" title="Profiles">
-				<item xml:id="liProfilesExplanation" target="tunocentExplanationProfiles" type="vicavTexts">Explanation</item>
-				<separator/>
-				<item xml:id="navProfilesGeoRegMarkers">Show All Locations</item>
-		        <item xml:id="liProfilesList" targetType="DataList" target="vicav_profiles">
-		        	List all entries
-		        	<params>
-		        		<dataTypes>
-							<_>Profile</_>
-						</dataTypes>
-		        	</params>
-		        </item>
-
-				<separator/>
-				<item xml:id="liVicavContributeProfile">Contribute a Profile</item>
+			<dropdown xml:id="dropdown02" title="Places">
+				<!--<item xml:id="navProfilesGeoRegMarkers">Show All Locations</item>-->
+		    <item xml:id="liProfilesList" target="profile_urfa_01" type="Profile">Şanlıurfa</item>
+				<item xml:id="arabicPlaceNames" target="shawi.paratexts.arabicNamesTürkiye" type="Text">Arabic place names</item>
 			</dropdown>
 			
 	      	<dropdown xml:id="dropdown04" title="Corpus">
                 <item xml:id="allCorpusTexts" type="DataList" target="vicav_corpus">
-		        	List all entries
+		        	List all transcriptions
 		        	<params>
 		        		<dataTypes><_>CorpusText</_></dataTypes>
 		        	</params>
 		        </item>
                 <item xml:id="corpusQuery" type="CorpusQuery">Search the corpus</item>
          <separator/>
-         <item xml:id="liDictDetailedExplanation" target="shawi.corpus.odd" type="Text">Functional Requirements and Data Specification</item>
+         <item xml:id="liDictDetailedExplanation" target="shawi.corpusText.odd" type="Text">Corpus Documentation</item>
 			</dropdown>            
-			<dropdown xml:id="dropdown05" title="Glossary">
+			<dropdown xml:id="dropdown05" title="Dictionary">
                 <item xml:id="dc_shawi_eng" type="DictQuery">
-                    Search for vocabulary in corpus texts
+                    Search the dictionary
                     <params>
                         <queryString>SHAWI Glossary</queryString>
                     </params>
                 </item>
         <separator/>
-        <item xml:id="liDictDetailedExplanation" target="shawi.dict.odd" type="Text">Functional Requirements and Data Specification</item>
+        <item xml:id="liDictDetailedExplanation" target="shawi.dict.odd" type="Text">Dictionary Documentation</item>
             </dropdown>
 		</main>
 		<subnav>
-			<item xml:id="subNavProfilesGeoRegMarkers">Profiles</item>
+			<!-- do not render map navigation buttons -->
+			<!--<item xml:id="subNavProfilesGeoRegMarkers">Profiles</item>
 	    	<item xml:id="subNavFeaturesGeoRegMarkers">Features</item>
-	    	<item xml:id="subNavSamplesGeoRegMarkers">Samples</item>
+	    	<item xml:id="subNavSamplesGeoRegMarkers">Samples</item>-->
 		</subnav>
 	</menu>
 	<insert_list_of_corpus_characters/>
 	<styleSettings>
 		<colors>
-			<nav>#7C633F</nav>
-			<subNav>#FFA500</subNav>
+			<nav>#7d643f</nav>
+			<subNav>#e69500</subNav>
 			<primary>hsla(35, 33%, 37%, 1)</primary>
-			<secondary>hsla(39, 100%, 50%, 1)</secondary>
+			<secondary>hsla(39, 100%, 45%, 1)</secondary>
 		</colors>
 	</styleSettings>
-	<noskeHost>https://shawi-noske.acdh-dev.oeaw.ac.at</noskeHost>
+  <noskeHost>https://shawi-noske.acdh-dev.oeaw.ac.at</noskeHost>
+  <specialCharacters>
+    <char><value>ā</value></char>
+    <char><value>ᵃ</value></char>
+    <char><value>ǟ</value></char>
+    <char><value>ḅ</value></char>
+    <char><value>č</value></char>
+    <char><value>ḍ</value></char>
+    <char><value>ḏ</value></char>
+    <char><value>ḏ̣</value></char>
+    <char><value>ē</value></char>
+    <char><value>ə</value></char>
+    <char><value>ᵊ</value></char>
+    <char><value>ġ</value></char>
+    <char><value>ǧ</value></char>
+    <char><value>ḥ</value></char>
+    <char><value>ī</value></char>
+    <char><value>ḷ</value></char>
+    <char><value>ṃ</value></char>
+    <char><value>ō</value></char>
+    <char><value>ȫ</value></char>
+    <char><value>ṛ</value></char>
+    <char><value>ṣ</value></char>
+    <char><value>š</value></char>
+    <char><value>ṭ</value></char>
+    <char><value>ṯ</value></char>
+    <char><value>ū</value></char>
+    <char><value>ᵘ</value></char>
+    <char><value>ʷ</value></char>
+    <char><value>ẓ</value></char>
+    <char><value>ž</value></char>
+    <char><value>ʔ</value></char>
+    <char><value>ʕ</value></char>
+  </specialCharacters>
 	<style>
 .navbar, .main-footer {
 	background-color: #7C633F;
@@ -198,12 +233,17 @@ figure, img {
     height: auto;
 }
 
-	</style>
-	<staticData>
-		<table>
-          <insert_vicav_profiles/>
-          <insert_vicav_corpus/>
-        </table>
-	</staticData>
-
+  </style>
+  <staticData>
+    <geo>
+	  <insert_vicav_geojson/>
+	</geo>
+    <table>
+      <insert_vicav_profiles/>
+      <insert_vicav_corpus/>
+      <insert_vicav_geo/>
+      <insert_vicav_vocabs/>
+      <insert_vicav_biblio/>
+    </table>
+  </staticData>
 </projectConfig>

@@ -43,8 +43,9 @@
          <publicationStmt>
             <publisher ref="https://ror.org/03anc3s24">Austrian Academy of Sciences</publisher>
             <publisher ref="https://ror.org/03prydq77">University of Vienna</publisher>
-            <distributor ref="https://ror.org/028bsh698">Austrian Center for Digital Humanities and Cultural Heritage</distributor>
+            <distributor ref="https://ror.org/028bsh698">Austrian Centre for Digital Humanities</distributor>
             <date>TODO Set publication date here</date>
+            <pubPlace>Vienna</pubPlace>
             <address>
                <addrLine>Bäckerstraße 13</addrLine>
                <addrLine>1010 Vienna</addrLine>
@@ -54,6 +55,7 @@
                <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence>
             </availability>
             <idno type="SHAWICorpusID">URFA-146</idno>
+            <idno type="teiSource">https://github.com/acdh-oeaw/shawi-data/blob/main/010_manannot/Urfa-146_Wolf-Harran-2013.xml</idno>
          </publicationStmt>
          <sourceDesc>
             <recordingStmt>
@@ -176,7 +178,7 @@
       </fileDesc>
       <encodingDesc>
          <listPrefixDef>
-            <prefixDef ident="corpus" matchPattern="^(.+)$" replacementPattern="shawiCorpus.xml#$1">
+            <prefixDef ident="corpus" matchPattern="^(.+)$" replacementPattern="../103_tei_w/shawiCorpus.xml#$1">
                <p>Private URIs using the <code>teiCorpusHeader</code> prefix are pointers to any element in the <ref target="shawiCorpus.xml">SHAWI teiCorpus document</ref>.</p>
             </prefixDef>
             <prefixDef ident="share" matchPattern="^(.+)$" replacementPattern="\\share17.univie.ac.at\orientalistik\SHAWI\Recordings\*\*\$1.wav">
@@ -197,24 +199,30 @@
             <prefixDef ident="assets" matchPattern="^(.+)$" replacementPattern="https://shawi-assets.acdh.oeaw.ac.at/$1">
                <p>Private URIs using the <code>assets</code> prefix are pointers to the location of the SHAWI media assets.</p>
             </prefixDef>
+            <prefixDef ident="vtc" matchPattern="^(.+)$" replacementPattern="../vicav-library/vicav_textClasses.xml">
+               <p>Private URIs using the <code>vtc</code> prefix are pointers to the list of VICAV text classes.</p>
+            </prefixDef>
          </listPrefixDef>
       </encodingDesc>
       <profileDesc>
          <particDesc>
             <listPerson>
                <head>Speakers in URFA-146</head>
-               <person sameAs="corpus:Harran03">
-                  <name type="pseudonym">Harran03</name>
+               <person sameAs="corpus:Harran03" age="30s">
+                  <idno>Harran03</idno>
                </person>
             </listPerson>
          </particDesc>
          <settingDesc>
-            <place sameAs="geo:harran">
-               <placeName>Harran</placeName>
-            </place>
+            <setting>
+               <placeName sameAs="geo:harran">Harran</placeName>
+            </setting>
          </settingDesc>
          <textClass>
-            <catRef target="corpus:Wolf"/>
+            <catRef scheme="vtc:datatypes.vicav" target="vtc:datatypes.vicav.ums"/>
+            <keywords scheme="corpus:subjects.shawi">
+               <term>Nature, Animals and Environment</term>
+            </keywords>
          </textClass>
       </profileDesc>
       <revisionDesc status="done">
@@ -559,7 +567,7 @@ The brother said, "Oh! You are my brother's fortune? I wonder, where is my fortu
                   <w xml:id="URFA-146_xTok_000239" join="right" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.u_000" msd="3.sg.m.">´</w>
                   <pc xml:id="xTok_000240">!</pc>
                   <w join="right" xml:id="URFA-146_xTok_000241" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.tsss_000">tss</w>
-                  <pc join="right" xml:id="xTok_000242">,</pc>
+                  <pc join="right" xml:id="xTok_000242">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-146_a5" xml:id="a5">He replied, "You too, go and search for your fortune. Your fortune is in a valley, the Valley of Fortune. Go, search for it, and find it!"</span>
@@ -619,10 +627,8 @@ The brother said, "Oh! You are my brother's fortune? I wonder, where is my fortu
                   </seg>
                   <w join="right" xml:id="URFA-146_xTok_000291" rendition="rend:dashAfter" xml:lang="ar-acm-x-shawi-vicav" msd="coll." lemmaRef="dict:DShaAr.shacar_00000">šʕaṛ</w>
                   <w xml:id="URFA-146_xTok_000293" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.u_000" msd="3.sg.m.">u</w>
-                  <w xml:id="URFA-146_xTok_000294" xml:lang="ar-acm-x-shawi-vicav" msd="sg.m." lemmaRef="dict:DShaAr.inmirad_000">minmarid</w>
-                  <pc join="right" xml:id="xTok_000295">[</pc>
-                  <w join="right" xml:id="URFA-146_xTok_000296" msd="sg.m." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.inmirad_000">minmarit</w>
-                  <pc xml:id="xTok_000297">]</pc>
+                  <w join="right" xml:id="URFA-146_xTok_000294" xml:lang="ar-acm-x-shawi-vicav" msd="sg.m." lemmaRef="dict:DShaAr.inmirad_000">minmarid</w>
+                  <corr resp="corpus:AHu">minmarit</corr>
                   <pc xml:id="xTok_000298">,</pc>
                   <w xml:id="URFA-146_xTok_000299" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.maa_000">mā</w>
                   <w join="right" xml:id="URFA-146_xTok_000300" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.b_00000" rendition="rend:dashAfter">bī</w>
@@ -965,7 +971,7 @@ The man replied, "Alright! I will ask for both myself and you!"
                   <w join="right" xml:id="URFA-146_xTok_000619" msd="pfv.3.sg.m." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.gaal_001">gāḷ</w>
                   <pc xml:id="xTok_000620">:</pc>
                   <w xml:id="URFA-146_xTok_000621" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.haa_000">hā</w>
-                  <w xml:id="URFA-146_xTok_000622" xml:lang="ar-acm-x-shawi-vicav" type="truncated">əss</w>
+                  <w xml:id="URFA-146_xTok_000622" xml:lang="ar-acm-x-shawi-vicav" type="truncated" rendition="rend:ellipsisAfter">əss</w>
                   <w xml:id="URFA-146_xTok_000623" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.haa_000">hā</w>
                   <w join="right" xml:id="URFA-146_xTok_000624" msd="imp.2.sg.m." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.gaal_001">gūl</w>
                   <pc xml:id="xTok_000625">.</pc>
@@ -984,7 +990,7 @@ The man replied, "Alright! I will ask for both myself and you!"
                   <pc join="right" xml:id="xTok_000640">.</pc>
                </u>
                <spanGrp type="Translation">
-                  <span xml:lang="en" target="#URFA-146_a16" xml:id="a16">He said, "My luck has died, and I want to ask about it." The other person replied, "Listen, I will tell you something, but keep it between us. Do not expose me." He said, "Go ahead, tell me!" The man said, "If you find the Valley of Fortune and ask about your luck,..."</span>
+                  <span xml:lang="en" target="#URFA-146_a16" xml:id="a16">He said, "My luck has died, and I want to ask about it." The other person replied, "Listen, I will tell you something, but keep it between us. Do not expose me." He said, "Go ahead, tell me!" The man said, "If you find the Valley of Fortune and ask about your luck."</span>
                </spanGrp>
             </div>
             <div corresp="#URFA-146_a17-audio-public #URFA-146_a17-audio-master" xml:id="URFA-146_a17">
@@ -1464,7 +1470,7 @@ The man replied, "Alright! I will ask for both myself and you!"
                   <w join="right" xml:id="URFA-146_xTok_001098" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.min_00000" rendition="rend:dashAfter">m</w>
                   <w join="right" xml:id="URFA-146_xTok_001100" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.al_000" rendition="rend:dashAfter">as</w>
                   <w join="right" xml:id="URFA-146_xTok_001102" xml:lang="ar-acm-x-shawi-vicav" msd="sg." lemmaRef="dict:DShaAr.saagiyy_00000">sāǧi</w>
-                  <pc join="right" xml:id="xTok_001103">,</pc>
+                  <pc join="right" xml:id="xTok_001103">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-146_a29" xml:id="a29">It is said that the man then returned, for he had awakened his luck. He went back to the snake, as he had asked his friends about her. He said, "In truth, when I was on the way, a snake carried me across the lake."</span>
@@ -2220,7 +2226,9 @@ The man replied, "Alright! I will ask for both myself and you!"
                   <w xml:id="URFA-146_xTok_001841" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.u_000" msd="3.sg.m.">´</w>
                   <w join="right" xml:id="URFA-146_xTok_001842" rendition="rend:dashAfter" msd="coll." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.shacar_00000">šʕaṛ</w>
                   <w xml:id="URFA-146_xTok_001844" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.u_000" msd="3.sg.m.">u</w>
-                  <w join="right" xml:id="URFA-146_xTok_001845" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.hahaha_000">hahaha</w>
+                  <vocal who="corpus:Harran03">
+                     <desc>Laughing</desc>
+                  </vocal>
                   <pc join="right" xml:id="xTok_001846">.</pc>
                </u>
                <spanGrp type="Translation">

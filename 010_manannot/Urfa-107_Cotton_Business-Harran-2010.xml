@@ -43,8 +43,9 @@
          <publicationStmt>
             <publisher ref="https://ror.org/03anc3s24">Austrian Academy of Sciences</publisher>
             <publisher ref="https://ror.org/03prydq77">University of Vienna</publisher>
-            <distributor ref="https://ror.org/028bsh698">Austrian Center for Digital Humanities and Cultural Heritage</distributor>
+            <distributor ref="https://ror.org/028bsh698">Austrian Centre for Digital Humanities</distributor>
             <date>TODO Set publication date here</date>
+            <pubPlace>Vienna</pubPlace>
             <address>
                <addrLine>Bäckerstraße 13</addrLine>
                <addrLine>1010 Vienna</addrLine>
@@ -54,6 +55,7 @@
                <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence>
             </availability>
             <idno type="SHAWICorpusID">URFA-107</idno>
+            <idno type="teiSource">https://github.com/acdh-oeaw/shawi-data/blob/main/010_manannot/Urfa-107_Cotton_Business-Harran-2010.xml</idno>
          </publicationStmt>
          <sourceDesc>
             <recordingStmt>
@@ -304,7 +306,7 @@
       </fileDesc>
       <encodingDesc>
          <listPrefixDef>
-            <prefixDef ident="corpus" matchPattern="^(.+)$" replacementPattern="shawiCorpus.xml#$1">
+            <prefixDef ident="corpus" matchPattern="^(.+)$" replacementPattern="../103_tei_w/shawiCorpus.xml#$1">
                <p>Private URIs using the <code>teiCorpusHeader</code> prefix are pointers to any element in the <ref target="shawiCorpus.xml">SHAWI teiCorpus document</ref>.</p>
             </prefixDef>
             <prefixDef ident="share" matchPattern="^(.+)$" replacementPattern="\\share17.univie.ac.at\orientalistik\SHAWI\Recordings\*\*\$1.wav">
@@ -325,30 +327,36 @@
             <prefixDef ident="assets" matchPattern="^(.+)$" replacementPattern="https://shawi-assets.acdh.oeaw.ac.at/$1">
                <p>Private URIs using the <code>assets</code> prefix are pointers to the location of the SHAWI media assets.</p>
             </prefixDef>
+            <prefixDef ident="vtc" matchPattern="^(.+)$" replacementPattern="../vicav-library/vicav_textClasses.xml">
+               <p>Private URIs using the <code>vtc</code> prefix are pointers to the list of VICAV text classes.</p>
+            </prefixDef>
          </listPrefixDef>
       </encodingDesc>
       <profileDesc>
          <particDesc>
             <listPerson>
                <head>Speakers in URFA-107</head>
-               <person sameAs="corpus:Harran02">
-                  <name type="pseudonym">Harran02</name>
+               <person sameAs="corpus:Harran02" age="40s">
+                  <idno>Harran02</idno>
                </person>
-               <person sameAs="corpus:Harran09">
-                  <name type="pseudonym">Harran09</name>
+               <person sameAs="corpus:Harran09" age="40s">
+                  <idno>Harran09</idno>
                </person>
-               <person sameAs="corpus:TallXarma01">
-                  <name type="pseudonym">TallXarma01</name>
+               <person sameAs="corpus:TallXarma01" age="80s">
+                  <idno>TallXarma01</idno>
                </person>
             </listPerson>
          </particDesc>
          <settingDesc>
-            <place sameAs="geo:harran">
-               <placeName>Harran</placeName>
-            </place>
+            <setting>
+               <placeName sameAs="geo:harran">Harran</placeName>
+            </setting>
          </settingDesc>
          <textClass>
-            <catRef target="corpus:CottonBusiness"/>
+            <catRef scheme="vtc:datatypes.vicav" target="vtc:datatypes.vicav.ums"/>
+            <keywords scheme="corpus:subjects.shawi">
+               <term>Economy, Trade and Money</term>
+            </keywords>
          </textClass>
       </profileDesc>
       <revisionDesc status="done">
@@ -1073,7 +1081,7 @@
                   <w xml:id="URFA-107_xTok_000473" lemmaRef="dict:DShaAr.min_00000" xml:lang="ar-acm-x-shawi-vicav">min</w>
                   <w xml:id="URFA-107_xTok_000474" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.metrah_00000">məṭraḥ</w>
                   <w xml:id="URFA-107_xTok_000475" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.shgadd_001">ašgadd</w>
-                  <w xml:id="URFA-107_xTok_000476" msd="pl." lemmaRef="dict:DShaAr.metrah_00000" xml:lang="ar-acm-x-shawi-vicav" type="truncated">maṭāriḥ</w>
+                  <w xml:id="URFA-107_xTok_000476" msd="pl." lemmaRef="dict:DShaAr.metrah_00000" xml:lang="ar-acm-x-shawi-vicav" type="truncated" rendition="rend:ellipsisAfter">maṭāriḥ</w>
                   <seg xml:id="URFA-107_xSEG_000006" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.an_nooba_000">
                      <w join="right" xml:id="URFA-107_xTok_000477" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.al_000" rendition="rend:dashAfter">an</w>
                      <w xml:id="URFA-107_xTok_000479" msd="sg." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.nooba_00000">nōb</w>
@@ -1087,7 +1095,7 @@
                   <pc join="right" xml:id="xTok_000488">.</pc>
                </u>
                <spanGrp type="Translation">
-                  <span xml:lang="en" target="#URFA-107_a16" xml:id="a92">I swear to God, from here, let’s say, from a place… from how many places (do I still have loans). Now people, God forbid, my uncle.</span>
+                  <span xml:lang="en" target="#URFA-107_a16" xml:id="a92">I swear to God, from here, let’s say, from a place, from how many places (do I still have loans)... Now people, God forbid, my uncle.</span>
                </spanGrp>
             </div>
             <div corresp="#URFA-107_a165-audio-public #URFA-107_a165-audio-master" xml:id="URFA-107_a165">
@@ -1885,7 +1893,7 @@
             <div corresp="#URFA-107_a181-audio-public #URFA-107_a181-audio-master" xml:id="URFA-107_a181">
                <u start="#T109" end="#T110" xml:lang="ar-acm-x-shawi-vicav" xml:id="URFA-107_a181_u1" who="corpus:Harran02">
                   <w join="right" xml:id="URFA-107_xTok_001227" xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.ii_00000">ē</w>
-                  <pc join="right" xml:id="xTok_001228">,</pc>
+                  <pc join="right" xml:id="xTok_001228">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-107_a181" xml:id="a224">Yes</span>
@@ -2123,7 +2131,7 @@
                   <w xml:id="URFA-107_xTok_001440" lemmaRef="dict:DShaAr.maa_000" xml:lang="ar-acm-x-shawi-vicav">mā</w>
                   <w xml:id="URFA-107_xTok_001441" msd="pfv.3.sg.m." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.gacad_00000">ǧaʕad</w>
                   <w join="right" xml:id="URFA-107_xTok_001442" msd="ipfv.1.pl." lemmaRef="dict:DShaAr.rbih_00000" xml:lang="ar-acm-x-shawi-vicav">nirbaḥ</w>
-                  <pc join="right" xml:id="xTok_001443">,</pc>
+                  <pc join="right" xml:id="xTok_001443">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-107_a48" xml:id="a124">Maybe you saw him? Maybe he came to you, maybe not. They bought cheap, looked and said, “Well, we are not making profit.”</span>
@@ -2352,10 +2360,10 @@
                   <w join="right" xml:id="URFA-107_xTok_001635" msd="ipfv.2.sg.m." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.liga_00000" rendition="rend:dashAfter">tilgā</w>
                   <w xml:id="URFA-107_xTok_001637" lemmaRef="dict:DShaAr.u_000" xml:lang="ar-acm-x-shawi-vicav" msd="3.sg.m.">´</w>
                   <w xml:id="URFA-107_xTok_001638" msd="1.sg." lemmaRef="dict:DShaAr.aani_00000" xml:lang="ar-acm-x-shawi-vicav">āni</w>
-                  <w join="right" xml:id="URFA-107_xTok_001639" msd="ipfv.1.sg." lemmaRef="dict:DShaAr.gaal_001" xml:lang="ar-acm-x-shawi-vicav">agūl</w>
+                  <w join="right" xml:id="URFA-107_xTok_001639" msd="ipfv.1.sg." lemmaRef="dict:DShaAr.gaal_001" xml:lang="ar-acm-x-shawi-vicav" type="truncated" rendition="rend:ellipsisAfter">agūl</w>
                </u>
                <spanGrp type="Translation">
-                  <span xml:lang="en" target="#URFA-107_a185" xml:id="a228">Nowadays when you meet an honest person, I am saying …</span>
+                  <span xml:lang="en" target="#URFA-107_a185" xml:id="a228">Nowadays when you meet an honest person, I am saying...</span>
                </spanGrp>
             </div>
             <div corresp="#URFA-107_a186-audio-public #URFA-107_a186-audio-master" xml:id="URFA-107_a186">
@@ -2592,7 +2600,7 @@
                   <w xml:id="URFA-107_xTok_001849" msd="pfv.3.sg.m." xml:lang="ar-acm-x-shawi-vicav" lemmaRef="dict:DShaAr.gacad_00000">ǧaʕad</w>
                   <w xml:id="URFA-107_xTok_001850" msd="ipfv.1.sg." lemmaRef="dict:DShaAr.saawa_001" xml:lang="ar-acm-x-shawi-vicav">asāwi</w>
                   <w join="right" xml:id="URFA-107_xTok_001851" xml:lang="ar-acm-x-shawi-vicav" msd="sg." lemmaRef="dict:DShaAr.hmaale_000">ḥmāle</w>
-                  <pc join="right" xml:id="xTok_001852">,</pc>
+                  <pc join="right" xml:id="xTok_001852">.</pc>
                </u>
                <spanGrp type="Translation">
                   <span xml:lang="en" target="#URFA-107_a62" xml:id="a138">Being in trouble is like saying hello. I have now a pickup, I am doing loading and transporting.</span>
@@ -2644,7 +2652,7 @@
                   <w xml:id="URFA-107_xTok_001891" lemmaRef="dict:DShaAr.mcjassic_00000" xml:lang="ar-acm-x-shawi-vicav" msd="sg.m.">mčassiʕ</w>
                   <w xml:id="URFA-107_xTok_001892" xml:lang="ar-acm-x-shawi-vicav" msd="sg.m." lemmaRef="dict:DShaAr.staraah_00000">mistarīḥ</w>
                   <w xml:id="URFA-107_xTok_001893" lemmaRef="dict:DShaAr.maa_000" xml:lang="ar-acm-x-shawi-vicav">mā</w>
-                  <w xml:id="URFA-107_xTok_001894" lemmaRef="dict:DShaAr.caad_002" xml:lang="ar-acm-x-shawi-vicav">ʕād</w>
+                  <w xml:id="URFA-107_xTok_001894" lemmaRef="dict:DShaAr.caad_000" xml:lang="ar-acm-x-shawi-vicav">ʕād</w>
                   <w xml:id="URFA-107_xTok_001895" msd="ipfv.1.sg." lemmaRef="dict:DShaAr.raad_00000" xml:lang="ar-acm-x-shawi-vicav">arīd</w>
                   <w join="right" xml:id="URFA-107_xTok_001896" lemmaRef="dict:DShaAr.al_000" xml:lang="ar-acm-x-shawi-vicav" rendition="rend:dashAfter">at</w>
                   <w join="right" xml:id="URFA-107_xTok_001898" lemmaRef="dict:DShaAr.tigaara_000" msd="sg." xml:lang="ar-acm-x-shawi-vicav">tiǧāṛa</w>
@@ -2906,7 +2914,7 @@
                   <pc join="right" xml:id="xTok_002150">,</pc>
                </u>
                <spanGrp type="Translation">
-                  <span xml:lang="en" target="#URFA-107_a72" xml:id="a148">And I want it (to be true). Why should I want to make it low? I am not trying to stangle you, because the ability is like this. The sincere one goes to the sincere one.</span>
+                  <span xml:lang="en" target="#URFA-107_a72" xml:id="a148">And I want it (to be true). Why should I want to make it low? I am not trying to stangle you, because the ability is like this. The sincere one goes to the sincere one,</span>
                </spanGrp>
             </div>
             <div corresp="#URFA-107_a73-audio-public #URFA-107_a73-audio-master" xml:id="URFA-107_a73">
@@ -2944,7 +2952,7 @@
                   <pc join="right" xml:id="xTok_002191">.</pc>
                </u>
                <spanGrp type="Translation">
-                  <span xml:lang="en" target="#URFA-107_a73" xml:id="a149">And the corrupt, God forbid, not you, goes to the corrupt and sells him; he goes to the corrupt’s factory and they sells it to them in a dirty way. Out of this reason, we left the business.</span>
+                  <span xml:lang="en" target="#URFA-107_a73" xml:id="a149">and the corrupt, God forbid, not you, goes to the corrupt and sells him; he goes to the corrupt’s factory and they sells it to them in a dirty way. Out of this reason, we left the business.</span>
                </spanGrp>
             </div>
             <div corresp="#URFA-107_a74-audio-public #URFA-107_a74-audio-master" xml:id="URFA-107_a74">
@@ -2979,7 +2987,7 @@
                   <w xml:id="URFA-107_xTok_002221" type="truncated" rendition="rend:ellipsisAfter" xml:lang="tr-x-shawi-vicav">kendime</w>
                </u>
                <spanGrp type="Translation">
-                  <span xml:lang="en" target="#URFA-107_a195" xml:id="a238">May God bless your father’s soul. As for me, believe me, it’s not our style of trading. Me personally…</span>
+                  <span xml:lang="en" target="#URFA-107_a195" xml:id="a238">May God bless your father’s soul. As for me, believe me, it’s not our style of trading. Me personally …</span>
                </spanGrp>
             </div>
             <div corresp="#URFA-107_a75-audio-public #URFA-107_a75-audio-master" xml:id="URFA-107_a75">

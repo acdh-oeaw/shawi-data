@@ -14,8 +14,8 @@
             </titleStmt>
             <publicationStmt>
                 <publisher>Austrian Centre for Digital Humanities</publisher>
-                <pubPlace>Vienna</pubPlace>
                 <date>2024</date>
+                <pubPlace>Vienna</pubPlace>
                 <availability status="restricted">
                     <p><ref type="license" target="http://creativecommons.org/licenses/by-nc-sa/3.0/"/></p>
                 </availability>
@@ -93,7 +93,7 @@
                             </gramGrp>
                             <form type="variant">
                                 <usg type="geographic">
-                                    <name type="place">Bekaa</name>
+                                    <name type="place">Beqaa</name>
                                     <name type="tribe">Idin</name>
                                 </usg>
                                 <orth>ḅaġaḷ</orth>
@@ -110,7 +110,7 @@
                             <orth>bqaḷa</orth>
                             <form type="variant">
                                 <usg type="geographic">
-                                    <name type="place">Bekaa</name>
+                                    <name type="place">Beqaa</name>
                                     <name type="tribe">Idin</name>
                                 </usg>
                                 <orth>ḅġaḷa</orth>
@@ -172,7 +172,7 @@
                         <gramGrp>
                             <gram type="pos">noun</gram>
                             <gram type="synRoot" xml:lang="ar-acm-x-shawi-vicav">bld</gram>
-                            <gram type="diaRoot" xml:lang="ar">bld</gram>
+                            <gram type="diaRoot" xml:lang="ar-Latn">bld</gram>
                         </gramGrp>
                         ...
                     </entry>
@@ -244,7 +244,7 @@
                             <gramGrp>
                                 <gram type="pos">noun</gram>
                                 <gram type="synRoot" xml:lang="ar-acm-x-shawi-vicav">gḓy</gram>
-                                <gram type="diaRoot" xml:lang="ar">qḍy</gram>
+                                <gram type="diaRoot" xml:lang="ar-Latn">qḍy</gram>
                             </gramGrp>
                             ...
                         </entry>
@@ -295,7 +295,7 @@
                                 <gram type="pos">noun</gram>
                                 <gram type="gender">feminine</gram>
                                 <gram type="synRoot" xml:lang="ar-acm-x-shawi-vicav">šms</gram>
-                                <gram type="diaRoot" xml:lang="ar">šms</gram>
+                                <gram type="diaRoot" xml:lang="ar-Latn">šms</gram>
                             </gramGrp>
                             ...
                         </entry>
@@ -333,7 +333,7 @@
                             <gram type="pos">adjective</gram>
                             <gram type="subc">invariable</gram>
                             <gram type="synRoot" xml:lang="ar-acm-x-shawi-vicav">ʕǧb</gram>
-                            <gram type="diaRoot" xml:lang="ar">ʕǧb</gram>
+                            <gram type="diaRoot" xml:lang="ar-Latn">ʕǧb</gram>
                         </gramGrp>
                         ...
                     </egXML>
@@ -499,7 +499,7 @@
                         <!-- ... -->
                         <listBibl type="literature">
                             <bibl xml:id="d1e2995">
-                                <title ref="zot:Lentin2013"/>
+                                <title ref="zot:de_jong_2013_1762"/>
                                 <biblScope unit="page">p.159</biblScope>
                             </bibl>
                         </listBibl>
@@ -510,13 +510,9 @@
             <div>
                 <head>Part 2: Formal Specification</head>
 
-<!--                <schemaSpec ident="shawi"
-                    source="https://raw.githubusercontent.com/acdh-oeaw/generic-dict-schema/main/schema/tmp/acdh-ch-dicts.compiled.odd">
-                    -->
-                     
                 <schemaSpec ident="shawi"
-                    source="file:\\\C:\Users\KMoerth\ch_data\_projects\generic-dict-schema\schema\tmp\acdh-ch-dicts__compiled.odd">
-                    
+                    source="https://raw.githubusercontent.com/acdh-oeaw/generic-dict-schema/main/schema/tmp/acdh-ch-dicts.compiled.odd">
+                   
                     <!-- We copy all modules from Generic dicts  -->
                     <moduleRef key="derived-module-TEILex0"/>
                     <moduleRef key="analysis"/>
@@ -531,6 +527,7 @@
                     <moduleRef key="textstructure"/>
                     <moduleRef key="transcr"/>
                     <moduleRef key="iso-fs"/>
+                    
                     <!-- DS ref[@type="entry"] is currently not used. -->
                     <!--  <elementSpec ident="ref" mode="change" module="core">
                         <constraintSpec ident="quote-ref" scheme="schematron">
@@ -576,19 +573,14 @@
                                 </s:rule>
                             </constraint>
                         </constraintSpec>
-                        
                     </elementSpec>
 
                     <elementSpec ident="gram" mode="change" module="dictionaries">
                         <constraintSpec ident="gram-constraints" scheme="schematron">
                             <constraint>
                                 <s:rule context="tei:gram[@type = 'morphPattern']">
-                                    <s:assert test="parent::tei:gramGrp/parent::tei:form[@type]">a
-                                        gram type morphPattern must be a direct child of a gramGrp
-                                        and a direct grandchild of a form with a type
-                                        attribute</s:assert>
+                                    <s:assert test="parent::tei:gramGrp/parent::tei:form[@type]">a gram type morphPattern must be a direct child of a gramGrp and a direct grandchild of a form with a type attribute</s:assert>
                                 </s:rule>
-                                
                                 <s:rule context="tei:gram[@type = 'polarity']">
                                     <s:assert test="normalize-space(.) = 'negative'">'gram' elements with type 'polarity' can only have the value 'negative'</s:assert>
                                 </s:rule>
@@ -605,6 +597,9 @@
                                 <s:rule context="tei:gram[@type = 'subc'][normalize-space(.)=('fraction','ordinal')]">
                                     <s:assert test="../tei:gram[@type='pos'] = 'numeral'">​value "<s:value-of select="."/>" is not expected in gram[@type='subc'] ​when used in combination with in​ gram[@type='pos'][. = "<s:value-of select="../tei:gram[@type='pos']"/>"]. The expected value is "numeral".</s:assert>
                                 </s:rule>​
+                                <s:rule context="tei:gram[@xml:lang]">
+                                    <s:assert test="@xml:lang != 'ar'"></s:assert>
+                                </s:rule>
                             </constraint>
                         </constraintSpec>
                         <!-- 
@@ -633,18 +628,17 @@
                         <attList>
                             <attDef ident="xml:lang" mode="change">
                                 <valList type="closed" mode="replace">
+                                    <valItem ident="ar"/>
                                     <valItem ident="ar-acm-x-shawi-vicav"/>
                                     <valItem ident="ar-Latn"/>
-                                    <valItem ident="en"/>
                                     <valItem ident="de"/>
+                                    <valItem ident="en"/>
+                                    <valItem ident="es"/>
+                                    <valItem ident="fr"/>
                                     <valItem ident="gr"/>
                                     <valItem ident="gr-Latn"/>
-                                    <valItem ident="tr"/>
-                                    <valItem ident="fr"/>
-                                    <valItem ident="es"/>
-                                    <valItem ident="tr"/>
                                     <valItem ident="ku"/>
-                                    <valItem ident="ar"/>
+                                    <valItem ident="tr"/>
                                 </valList>
                             </attDef>
                         </attList>
@@ -674,10 +668,7 @@
                             <constraint>
                                 <s:rule
                                     context="tei:form[@type='lemma']/tei:orth[contains(., ' ') or matches(., '\w+-\w+')]">
-                                    <s:assert test="parent::tei:form[@subtype = 'compound']">a form
-                                        type lemma with an orth that contains a space or a hyphen
-                                        (not at the beginning or end of a string) has to have a
-                                        subtype compound</s:assert>
+                                    <s:assert test="parent::tei:form[@subtype = 'compound']">a form type lemma with an orth that contains a space or a hyphen (not at the beginning or end of a string) has to have a subtype compound</s:assert>
                                 </s:rule>
                                 <s:rule context="tei:form[@subtype='compound']">
                                     <s:assert
@@ -717,20 +708,17 @@
                     <elementSpec ident="listBibl" mode="change" module="core">
                         <constraintSpec ident="literatureCheck" scheme="schematron">
                             <constraint>
-                                <s:rule context="tei:bibl/tei:title[@ref='zot:Bettini2006']">
-                                    <s:assert test="number(substring-after(./following-sibling::tei:biblScope, 'p.')) &gt; 358
-                                        and
-                                        number(substring-after(./following-sibling::tei:biblScope, 'p.')) &lt; 399">If Bettini2006 is the source, the following biblScope pages must be between 359 and 398.</s:assert>
-                                </s:rule>
-                                <s:rule context="tei:bibl/tei:title[@ref='zot:Lentin2013']">
-                                    <s:assert test="number(substring-after(./following-sibling::tei:biblScope, 'p.')) &gt; 150
-                                        and
-                                        number(substring-after(./following-sibling::tei:biblScope, 'p.')) &lt; 172">If Lentin2013 is the source, the following biblScope pages must be between 151 and 171.</s:assert>
-                                </s:rule>
-                                <s:rule context="tei:bibl/tei:title[@ref='zot:Younes2021']">
-                                    <s:assert test="number(substring-after(./following-sibling::tei:biblScope, 'p.')) &gt; 0
-                                        and
-                                        number(substring-after(./following-sibling::tei:biblScope, 'p.')) &lt; 137">If Younes2021 is the source, the following biblScope pages must be between 1 and 136.</s:assert>
+                                <s:rule context="tei:bibl/tei:title">
+                                    <s:let name="pageNumber" value="tokenize(replace(following-sibling::tei:biblScope, '[^0-9]+', ' '), '\s+')[. != '']"/>
+                                    <s:assert test="if (./@ref='zot:bettini_2006_0000') then every $p in $pageNumber satisfies number($p) gt 358 and number($p) lt 399 else true()">
+                                        If Bettini2006 is the source, the following biblScope pages must be between 359 and 398.
+                                    </s:assert>
+                                    <s:assert test="if (./@ref='zot:de_jong_2013_1762') then every $p in $pageNumber satisfies number($p) gt 150 and number($p) lt 172 else true()">
+                                        If Lentin2013 is the source, the following biblScope pages must be between 151 and 171.
+                                    </s:assert>
+                                    <s:assert test="if (./@ref='zot:younes_2021_2948') then every $p in $pageNumber satisfies number($p) gt 0 and number($p) lt 137 else true()">
+                                        If Younes2021 is the source, the following biblScope pages must be between 1 and 136.
+                                    </s:assert>
                                 </s:rule>
                             </constraint>
                         </constraintSpec>
@@ -743,7 +731,6 @@
                             </constraint>
                         </constraintSpec>
                     </elementSpec>
-                    
                     
                     <elementSpec ident="biblScope" mode="change" module="dictionaries">
                         <constraintSpec ident="biblScope-context" scheme="schematron">
@@ -822,13 +809,8 @@
                             <constraint>
                                 <s:rule context="tei:form[@source]">
                                     <s:let name="sourceIDs" value="tokenize(@source,' ')"/>
-                                    <s:let name="biblID"
-                                        value="following-sibling::tei:listBibl/tei:bibl/@xml:id | parent::tei:form/following-sibling::tei:listBibl/tei:bibl/@xml:id | parent::tei:form/parent::tei:form/following-sibling::tei:listBibl/tei:bibl/@xml:id"/>
-                                    <s:assert
-                                        test="every $sourceID in $sourceIDs satisfies substring-after($sourceID, '#') = $biblID"
-                                        >If a form element has a source attribute there must be a
-                                        corresponding bibl element in listBibl ("<s:value-of
-                                            select="$biblID"/>")</s:assert>
+                                    <s:let name="biblID" value="ancestor::tei:entry//tei:listBibl/tei:bibl/@xml:id"/>
+                                    <s:assert test="every $sourceID in $sourceIDs satisfies substring-after($sourceID, '#') = $biblID">If a form element has a source attribute there must be a corresponding bibl element in listBibl ("<s:value-of select="$sourceIDs"/>")</s:assert>
                                 </s:rule>
                             </constraint>
                         </constraintSpec>
@@ -839,10 +821,18 @@
                                     <s:let name="biblID"
                                         value="following-sibling::tei:listBibl/tei:bibl/@xml:id"/>
                                     <s:assert
-                                        test="every $sourceID in $sourceIDs satisfies substring-after($sourceID, '#') = $biblID"
-                                        >If a sense element has a source attribute there must be a
-                                        corresponding bibl element in listBibl ("<s:value-of
-                                            select="$biblID"/>")</s:assert>
+                                        test="every $sourceID in $sourceIDs satisfies substring-after($sourceID, '#') = $biblID">If a sense element has a source attribute there must be a corresponding bibl element in listBibl ("<s:value-of select="$sourceIDs"/>")</s:assert>
+                                </s:rule>
+                            </constraint>
+                        </constraintSpec>
+                        <constraintSpec ident="citSourceCheck" scheme="schematron">
+                            <constraint>
+                                <s:rule context="tei:cit[@source]">
+                                    <s:let name="sourceIDs" value="tokenize(@source,' ')"/>
+                                    <s:let name="biblID"
+                                        value="tei:listBibl/tei:bibl/@xml:id | following-sibling::tei:listBibl/tei:bibl/@xml:id | ../following-sibling::tei:listBibl/tei:bibl/@xml:id"/>
+                                    <s:assert
+                                        test="every $sourceID in $sourceIDs satisfies substring-after($sourceID, '#') = $biblID">If a cit element has a source attribute there must be a corresponding bibl element in listBibl ("<s:value-of select="$sourceIDs"/>")</s:assert>
                                 </s:rule>
                             </constraint>
                         </constraintSpec>
@@ -854,16 +844,49 @@
                                         let $bibl :=
                                             ancestor::tei:entry//tei:bibl[@xml:id = substring-after($sourceID, '#')],
                                                 $zot := substring-after($bibl/tei:title/@ref, 'zot:'),
-                                                $place := tei:usg[@type='geographic']/tei:name[@type='place']
+                                                $place := tei:usg[@type='geographic']/tei:name[@type='place'],
+                                                $tribe := tei:usg[@type='geographic']/tei:name[@type='tribe']
                                         return
                                             (
-                                                ($zot = 'Lentin2013' and $place = 'Mayadin')
-                                                or ($zot = 'Younes2021' and $place = 'Bekaa')
-                                                or ($zot = 'Bettini2006' and ($place = 'Jbur' or $place = 'Tayy'))
-                                                or not ($zot = ('Lentin2013', 'Younes2021', 'Bettini2006'))
+                                            ($zot = 'de_jong_2013_1762' and ($place = 'Mayadin' or $place = 'Harran-Urfa'))
+                                            or ($zot = 'younes_2021_2948' and ($place = 'Beqaa' or $place = 'Harran-Urfa' or $tribe = 'Abu Id' or $tribe = 'Idin'))
+                                            or ($zot = 'bettini_2006_0000' and ($place = 'Jazira' or $place = 'al-Buwayr' or $place = 'Harran-Urfa' or $tribe = 'Jbur' or $tribe = 'Tayy'))
+                                            or not ($zot = ('de_jong_2013_1762', 'younes_2021_2948', 'bettini_2006_0000'))
                                              )
-                                             ">Invalid geographic usage for <s:value-of select="tokenize(@source,' ')"/>
+                                             ">Invalid or missing usg type geographic element for <s:value-of select="tokenize(@source,' ')"/>
                                     </s:assert>
+                                </s:rule>
+                            </constraint>
+                        </constraintSpec>
+                        <constraintSpec ident="pointerCheck" scheme="schematron">
+                            <constraint>
+                                <s:rule context="tei:bibl/tei:title/@ref | tei:usg/tei:name[@type='place']/@ref | tei:sense/@ana">
+                                    <s:let name="idRef" value="." />
+                                    <s:let name="localID" value="if (matches($idRef,'^#')) then substring-after($idRef,'#') else ()" />
+                                    <s:let name="prefixDefs" value="root()//tei:prefixDef" />
+                                    <s:let name="prefixRegex" value="concat('^(',string-join($prefixDefs/@ident,'|'),'):(.+)$')" />
+                                    <s:let name="prefixMatch" value="if (exists($prefixDefs)) then analyze-string($idRef, $prefixRegex)//*:group[1] else ()" />
+                                    <s:let name="referenceMatch" value="if (exists($prefixDefs)) then analyze-string($idRef, $prefixRegex)//*:group[2] else ()" />
+                                    <s:let name="prefixDef" value="if (exists($prefixMatch)) then $prefixDefs[@ident = $prefixMatch] else ()" />
+                                    <s:let name="prefixGroups" value="if (exists($prefixMatch)) then analyze-string($referenceMatch, $prefixDef/@matchPattern)//*:group else ()" />
+                                    <s:let name="grpr1" value="if (exists($prefixGroups[@nr = '1'])) then replace($prefixDef/@replacementPattern,'\$1', $prefixGroups[@nr = '1']) else $prefixDef/@replacementPattern" />
+                                    <s:let name="grpr2" value="if (exists($prefixGroups[@nr = '2'])) then replace($grpr1,'\$2', $prefixGroups[@nr = '2']) else $grpr1" />
+                                    <s:let name="grpr3" value="if (exists($prefixGroups[@nr = '3'])) then replace($grpr2,'\$3', $prefixGroups[@nr = '3']) else $grpr2" />
+                                    <s:let name="grpr4" value="if (exists($prefixGroups[@nr = '4'])) then replace($grpr3,'\$4', $prefixGroups[@nr = '4']) else $grpr3" />
+                                    <s:let name="grpr5" value="if (exists($prefixGroups[@nr = '5'])) then replace($grpr4,'\$5', $prefixGroups[@nr = '5']) else $grpr4" />
+                                    <s:let name="grpr6" value="if (exists($prefixGroups[@nr = '6'])) then replace($grpr5,'\$6', $prefixGroups[@nr = '6']) else $grpr5" />
+                                    <s:let name="grpr7" value="if (exists($prefixGroups[@nr = '7'])) then replace($grpr6,'\$7', $prefixGroups[@nr = '7']) else $grpr6" />
+                                    <s:let name="grpr8" value="if (exists($prefixGroups[@nr = '8'])) then replace($grpr7,'\$8', $prefixGroups[@nr = '8']) else $grpr7" />
+                                    <s:let name="grpr9" value="if (exists($prefixGroups[@nr = '9'])) then replace($grpr8,'\$9', $prefixGroups[@nr = '9']) else $grpr8" />
+                                    <s:let name="grpr10" value="if (exists($prefixGroups[@nr = '10'])) then replace($grpr9,'\$10', $prefixGroups[@nr = '10']) else $grpr9" />
+                                    <s:let name="targetRaw" value="if ($localID != '') then $idRef else if (exists($prefixDef)) then $grpr10 else $idRef" />
+                                    <s:let name="target" value="translate($targetRaw,'\','/')" />
+                                    <s:let name="targetResolvesLocalOrRemote" value="if ($localID != '' ) then exists(root()//*[@xml:id = $localID]) else if (matches($idRef,'^(http|https)')) then true() else false()" />
+                                    <s:let name="relativeTarget" value="resolve-uri($target, base-uri($idRef))"/>
+                                    <s:let name="targetResolves" value="if ($targetResolvesLocalOrRemote) then $targetResolvesLocalOrRemote else doc-available($relativeTarget)"/>
+                                    <s:report test="$target = ''">unexpected target "<s:value-of select="$idRef" />" in reference <s:value-of select="local-name($idRef)" /></s:report>
+                                    <s:assert test="$targetResolves">the target "<s:value-of select="$target" />" of pointer "<s:value-of select="$idRef"/>" cannot be resolved <s:value-of select="if ($targetResolvesLocalOrRemote) then '' else '('||$relativeTarget||')'"/></s:assert>
+                                    <s:report test="count(tokenize($idRef,' ')) gt 1">pointer "<s:value-of select="$idRef" />" contains more than one references (whitespace)</s:report>
                                 </s:rule>
                             </constraint>
                         </constraintSpec>
@@ -883,8 +906,7 @@
                         <constraintSpec ident="name-not-empty" scheme="schematron">
                             <constraint>
                                 <s:rule context="tei:name">
-                                    <s:assert test="normalize-space(.) != ''">1: the type attribute
-                                        of a name element must not be empty</s:assert>
+                                    <s:assert test="normalize-space(.) != ''">1: the content of a name element must not be empty</s:assert>
                                 </s:rule>
                             </constraint>
                         </constraintSpec>
@@ -902,7 +924,18 @@
                         </attList>
                     </elementSpec>
 
-                  
+                    <elementSpec ident="bibl" mode="change" module="core">
+                        <constraintSpec ident="vicavBiblioCheck" scheme="schematron">
+                            <constraint>
+                                <s:rule context="tei:bibl">
+                                    <s:let name="vicavBiblioFile" value="'../../vicav-library/vicav_biblio/vicav_biblio_tei_zotero.xml'"/>
+                                    <s:let name="vicavBiblioFileData" value="doc($vicavBiblioFile)"/>
+                                    <s:let name="biblSource" value="substring-after(tei:title/@ref, 'zot:')"/>
+                                    <s:assert test="some $b in $vicavBiblioFileData//tei:biblStruct/@xml:id satisfies $b = $biblSource">The bibliographic source <s:value-of select="$biblSource"/> does not have an entry in the vicav biblio file</s:assert>
+                                </s:rule>
+                            </constraint>
+                        </constraintSpec>
+                    </elementSpec>
                 </schemaSpec>
             </div>
         </body>

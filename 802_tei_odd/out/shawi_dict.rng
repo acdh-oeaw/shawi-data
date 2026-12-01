@@ -5,7 +5,7 @@
          xmlns:xlink="http://www.w3.org/1999/xlink"
          datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
          ns="http://www.tei-c.org/ns/1.0"><!--
-Schema generated from ODD source 2026-02-12T15:05:14Z. . 
+Schema generated from ODD source 2026-10-13T13:11:15Z. . 
 TEI Edition:  
 TEI Edition Location: https://www.tei-c.org/Vault/P5// 
   
@@ -82,6 +82,27 @@ TEI Edition Location: https://www.tei-c.org/Vault/P5//
             <ref name="xr"/>
          </choice>
       </zeroOrMore>
+   </define>
+   <define name="anyElement_xenoData_1">
+      <element>
+         <anyName>
+            <except>
+               <nsName ns="http://www.tei-c.org/ns/1.0"/>
+               <name ns="http://www.tei-c.org/ns/Examples">egXML</name>
+            </except>
+         </anyName>
+         <zeroOrMore>
+            <attribute>
+               <anyName/>
+            </attribute>
+         </zeroOrMore>
+         <zeroOrMore>
+            <choice>
+               <text/>
+               <ref name="anyElement_xenoData_1"/>
+            </choice>
+         </zeroOrMore>
+      </element>
    </define>
    <define name="att.anchoring.attributes">
       <ref name="att.anchoring.attribute.anchored"/>
@@ -1134,29 +1155,27 @@ Sample values include: 1] all; 2] most; 3] range</a:documentation>
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
                   href="http://www.rfc-editor.org/rfc/bcp/bcp47.txt">BCP 47</a>.</a:documentation>
             <choice>
+               <value>ar</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
                <value>ar-acm-x-shawi-vicav</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
                <value>ar-Latn</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+               <value>de</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
                <value>en</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
-               <value>de</value>
+               <value>es</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+               <value>fr</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
                <value>gr</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
                <value>gr-Latn</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
-               <value>tr</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
-               <value>fr</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
-               <value>es</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
-               <value>tr</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
                <value>ku</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
-               <value>ar</value>
+               <value>tr</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
             </choice>
          </attribute>
@@ -1300,28 +1319,40 @@ Sample values include: 1] all; 2] most; 3] range</a:documentation>
    </define>
    <define name="model.segLike">
       <choice>
+         <ref name="c"/>
          <ref name="seg"/>
       </choice>
    </define>
    <define name="model.segLike_alternation">
       <choice>
+         <ref name="c"/>
          <ref name="seg"/>
       </choice>
    </define>
    <define name="model.segLike_sequence">
+      <ref name="c"/>
       <ref name="seg"/>
    </define>
    <define name="model.segLike_sequenceOptional">
+      <optional>
+         <ref name="c"/>
+      </optional>
       <optional>
          <ref name="seg"/>
       </optional>
    </define>
    <define name="model.segLike_sequenceOptionalRepeatable">
       <zeroOrMore>
+         <ref name="c"/>
+      </zeroOrMore>
+      <zeroOrMore>
          <ref name="seg"/>
       </zeroOrMore>
    </define>
    <define name="model.segLike_sequenceRepeatable">
+      <oneOrMore>
+         <ref name="c"/>
+      </oneOrMore>
       <oneOrMore>
          <ref name="seg"/>
       </oneOrMore>
@@ -2488,19 +2519,6 @@ Sample values include: 1] all; 2] most; 3] range</a:documentation>
    <define name="model.divGenLike">
       <notAllowed/>
    </define>
-   <define name="model.applicationLike">
-      <notAllowed/>
-   </define>
-   <define name="model.encodingDescPart">
-      <choice>
-         <ref name="charDecl"/>
-         <ref name="projectDesc"/>
-         <ref name="editorialDecl"/>
-         <ref name="tagsDecl"/>
-         <ref name="classDecl"/>
-         <ref name="appInfo"/>
-      </choice>
-   </define>
    <define name="model.editorialDeclPart">
       <choice>
          <ref name="interpretation"/>
@@ -2704,6 +2722,7 @@ Suggested values include: 1] full (full form); 2] pref (prefix); 3] suff (suffix
                      <ref name="cit"/>
                   </zeroOrMore>
                   <ref name="note"/>
+                  <ref name="xr"/>
                   <ref name="gloss"/>
                </choice>
             </zeroOrMore>
@@ -2831,8 +2850,7 @@ Suggested values include: 1] full (full form); 2] pref (prefix); 3] suff (suffix
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:name">
-               <s:assert test="normalize-space(.) != ''">1: the type attribute
-                                        of a name element must not be empty</s:assert>
+               <s:assert test="normalize-space(.) != ''">1: the content of a name element must not be empty</s:assert>
             </s:rule>
          </pattern>
          <ref name="att.global.attributes"/>
@@ -3023,9 +3041,15 @@ Suggested values include: 1] gloss (gloss); 2] index (index); 3] instructions (i
    <define name="item">
       <element name="item">
          <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(item) contains one component of a list. [3.8. Lists 2.6. The Revision Description]</a:documentation>
-         <ref name="macro.specialPara"/>
+         <zeroOrMore>
+            <choice>
+               <ref name="macro.specialPara"/>
+               <oneOrMore>
+                  <ref name="c"/>
+               </oneOrMore>
+            </choice>
+         </zeroOrMore>
          <ref name="att.global.attributes"/>
-         <ref name="att.sortable.attributes"/>
          <empty/>
       </element>
    </define>
@@ -3348,6 +3372,19 @@ Suggested values include: 1] gloss (gloss); 2] index (index); 3] instructions (i
                <ref name="model.global"/>
             </choice>
          </zeroOrMore>
+         <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
+                  xmlns:rng="http://relaxng.org/ns/structure/1.0"
+                  id="shawi-bibl-vicavBiblioCheck-constraint-rule-28">
+            <s:rule xmlns="http://www.tei-c.org/ns/1.0"
+                    xmlns:s="http://purl.oclc.org/dsdl/schematron"
+                    context="tei:bibl">
+               <s:let name="vicavBiblioFile"
+                      value="'../../vicav-library/vicav_biblio/vicav_biblio_tei_zotero.xml'"/>
+               <s:let name="vicavBiblioFileData" value="doc($vicavBiblioFile)"/>
+               <s:let name="biblSource" value="substring-after(tei:title/@ref, 'zot:')"/>
+               <s:assert test="some $b in $vicavBiblioFileData//tei:biblStruct/@xml:id satisfies $b = $biblSource">The bibliographic source <s:value-of select="$biblSource"/> does not have an entry in the vicav biblio file</s:assert>
+            </s:rule>
+         </pattern>
          <ref name="att.global.attributes"/>
          <ref name="att.canonical.attributes"/>
          <ref name="att.cmc.attributes"/>
@@ -3397,26 +3434,26 @@ Suggested values include: 1] gloss (gloss); 2] index (index); 3] instructions (i
          </oneOrMore>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-listBibl-literatureCheck-constraint-rule-28">
+                  id="shawi-listBibl-literatureCheck-constraint-rule-29">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
-                    context="tei:bibl/tei:title[@ref='zot:Bettini2006']">
-               <s:assert test="number(substring-after(./following-sibling::tei:biblScope, 'p.')) &gt; 358                                         and                                         number(substring-after(./following-sibling::tei:biblScope, 'p.')) &lt; 399">If Bettini2006 is the source, the following biblScope pages must be between 359 and 398.</s:assert>
-            </s:rule>
-            <s:rule xmlns="http://www.tei-c.org/ns/1.0"
-                    xmlns:s="http://purl.oclc.org/dsdl/schematron"
-                    context="tei:bibl/tei:title[@ref='zot:Lentin2013']">
-               <s:assert test="number(substring-after(./following-sibling::tei:biblScope, 'p.')) &gt; 150                                         and                                         number(substring-after(./following-sibling::tei:biblScope, 'p.')) &lt; 172">If Lentin2013 is the source, the following biblScope pages must be between 151 and 171.</s:assert>
-            </s:rule>
-            <s:rule xmlns="http://www.tei-c.org/ns/1.0"
-                    xmlns:s="http://purl.oclc.org/dsdl/schematron"
-                    context="tei:bibl/tei:title[@ref='zot:Younes2021']">
-               <s:assert test="number(substring-after(./following-sibling::tei:biblScope, 'p.')) &gt; 0                                         and                                         number(substring-after(./following-sibling::tei:biblScope, 'p.')) &lt; 137">If Younes2021 is the source, the following biblScope pages must be between 1 and 136.</s:assert>
+                    context="tei:bibl/tei:title">
+               <s:let name="pageNumber"
+                      value="tokenize(replace(following-sibling::tei:biblScope, '[^0-9]+', ' '), '\s+')[. != '']"/>
+               <s:assert test="if (./@ref='zot:bettini_2006_0000') then every $p in $pageNumber satisfies number($p) gt 358 and number($p) lt 399 else true()">
+                                        If Bettini2006 is the source, the following biblScope pages must be between 359 and 398.
+                                    </s:assert>
+               <s:assert test="if (./@ref='zot:de_jong_2013_1762') then every $p in $pageNumber satisfies number($p) gt 150 and number($p) lt 172 else true()">
+                                        If Lentin2013 is the source, the following biblScope pages must be between 151 and 171.
+                                    </s:assert>
+               <s:assert test="if (./@ref='zot:younes_2021_2948') then every $p in $pageNumber satisfies number($p) gt 0 and number($p) lt 137 else true()">
+                                        If Younes2021 is the source, the following biblScope pages must be between 1 and 136.
+                                    </s:assert>
             </s:rule>
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-listBibl-listBiblPosition-constraint-rule-31">
+                  id="shawi-listBibl-listBiblPosition-constraint-rule-30">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:listBibl">
@@ -3425,7 +3462,7 @@ Suggested values include: 1] gloss (gloss); 2] index (index); 3] instructions (i
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-listBibl-listBibl-context-constraint-rule-32">
+                  id="shawi-listBibl-listBibl-context-constraint-rule-31">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:listBibl[ancestor::tei:body]">
@@ -3535,6 +3572,18 @@ Suggested values include: 1] gloss (gloss); 2] index (index); 3] instructions (i
             </list>
          </attribute>
       </optional>
+   </define>
+   <define name="c">
+      <element name="c">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(character) represents a character. [18.1. Linguistic Segment Categories]</a:documentation>
+         <ref name="macro.xtext"/>
+         <ref name="att.global.attributes"/>
+         <ref name="att.cmc.attributes"/>
+         <ref name="att.notated.attributes"/>
+         <ref name="att.segLike.attributes"/>
+         <ref name="att.typed.attributes"/>
+         <empty/>
+      </element>
    </define>
    <define name="model.entryLike">
       <choice>
@@ -3719,7 +3768,7 @@ Suggested values include: 1] gloss (gloss); 2] index (index); 3] instructions (i
          </oneOrMore>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-entry-entryChildrenOrder-constraint-rule-33">
+                  id="shawi-entry-entryChildrenOrder-constraint-rule-32">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:entry">
@@ -3730,27 +3779,37 @@ Suggested values include: 1] gloss (gloss); 2] index (index); 3] instructions (i
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-entry-formSourceCheck-constraint-rule-34">
+                  id="shawi-entry-formSourceCheck-constraint-rule-33">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:form[@source]">
                <s:let name="sourceIDs" value="tokenize(@source,' ')"/>
                <s:let name="biblID"
-                      value="following-sibling::tei:listBibl/tei:bibl/@xml:id | parent::tei:form/following-sibling::tei:listBibl/tei:bibl/@xml:id | parent::tei:form/parent::tei:form/following-sibling::tei:listBibl/tei:bibl/@xml:id"/>
-               <s:assert test="every $sourceID in $sourceIDs satisfies substring-after($sourceID, '#') = $biblID">If a form element has a source attribute there must be a
-                                        corresponding bibl element in listBibl ("<s:value-of select="$biblID"/>")</s:assert>
+                      value="ancestor::tei:entry//tei:listBibl/tei:bibl/@xml:id"/>
+               <s:assert test="every $sourceID in $sourceIDs satisfies substring-after($sourceID, '#') = $biblID">If a form element has a source attribute there must be a corresponding bibl element in listBibl ("<s:value-of select="$sourceIDs"/>")</s:assert>
             </s:rule>
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-entry-senseSourceCheck-constraint-rule-35">
+                  id="shawi-entry-senseSourceCheck-constraint-rule-34">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:sense[@source]">
                <s:let name="sourceIDs" value="tokenize(@source,' ')"/>
                <s:let name="biblID" value="following-sibling::tei:listBibl/tei:bibl/@xml:id"/>
-               <s:assert test="every $sourceID in $sourceIDs satisfies substring-after($sourceID, '#') = $biblID">If a sense element has a source attribute there must be a
-                                        corresponding bibl element in listBibl ("<s:value-of select="$biblID"/>")</s:assert>
+               <s:assert test="every $sourceID in $sourceIDs satisfies substring-after($sourceID, '#') = $biblID">If a sense element has a source attribute there must be a corresponding bibl element in listBibl ("<s:value-of select="$sourceIDs"/>")</s:assert>
+            </s:rule>
+         </pattern>
+         <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
+                  xmlns:rng="http://relaxng.org/ns/structure/1.0"
+                  id="shawi-entry-citSourceCheck-constraint-rule-35">
+            <s:rule xmlns="http://www.tei-c.org/ns/1.0"
+                    xmlns:s="http://purl.oclc.org/dsdl/schematron"
+                    context="tei:cit[@source]">
+               <s:let name="sourceIDs" value="tokenize(@source,' ')"/>
+               <s:let name="biblID"
+                      value="tei:listBibl/tei:bibl/@xml:id | following-sibling::tei:listBibl/tei:bibl/@xml:id | ../following-sibling::tei:listBibl/tei:bibl/@xml:id"/>
+               <s:assert test="every $sourceID in $sourceIDs satisfies substring-after($sourceID, '#') = $biblID">If a cit element has a source attribute there must be a corresponding bibl element in listBibl ("<s:value-of select="$sourceIDs"/>")</s:assert>
             </s:rule>
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
@@ -3759,8 +3818,63 @@ Suggested values include: 1] gloss (gloss); 2] index (index); 3] instructions (i
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:form">
-               <s:assert test="                                         every $sourceID in tokenize(@source,' ') satisfies                                         let $bibl :=                                             ancestor::tei:entry//tei:bibl[@xml:id = substring-after($sourceID, '#')],                                                 $zot := substring-after($bibl/tei:title/@ref, 'zot:'),                                                 $place := tei:usg[@type='geographic']/tei:name[@type='place']                                         return                                             (                                                 ($zot = 'Lentin2013' and $place = 'Mayadin')                                                 or ($zot = 'Younes2021' and $place = 'Bekaa')                                                 or ($zot = 'Bettini2006' and ($place = 'Jbur' or $place = 'Tayy'))                                                 or not ($zot = ('Lentin2013', 'Younes2021', 'Bettini2006'))                                              )                                              ">Invalid geographic usage for <s:value-of select="tokenize(@source,' ')"/>
+               <s:assert test="                                         every $sourceID in tokenize(@source,' ') satisfies                                         let $bibl :=                                             ancestor::tei:entry//tei:bibl[@xml:id = substring-after($sourceID, '#')],                                                 $zot := substring-after($bibl/tei:title/@ref, 'zot:'),                                                 $place := tei:usg[@type='geographic']/tei:name[@type='place'],                                                 $tribe := tei:usg[@type='geographic']/tei:name[@type='tribe']                                         return                                             (                                             ($zot = 'de_jong_2013_1762' and ($place = 'Mayadin' or $place = 'Harran-Urfa'))                                             or ($zot = 'younes_2021_2948' and ($place = 'Beqaa' or $place = 'Harran-Urfa' or $tribe = 'Abu Id' or $tribe = 'Idin'))                                             or ($zot = 'bettini_2006_0000' and ($place = 'Jazira' or $place = 'al-Buwayr' or $place = 'Harran-Urfa' or $tribe = 'Jbur' or $tribe = 'Tayy'))                                             or not ($zot = ('de_jong_2013_1762', 'younes_2021_2948', 'bettini_2006_0000'))                                              )                                              ">Invalid or missing usg type geographic element for <s:value-of select="tokenize(@source,' ')"/>
                </s:assert>
+            </s:rule>
+         </pattern>
+         <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
+                  xmlns:rng="http://relaxng.org/ns/structure/1.0"
+                  id="shawi-entry-pointerCheck-constraint-rule-37">
+            <s:rule xmlns="http://www.tei-c.org/ns/1.0"
+                    xmlns:s="http://purl.oclc.org/dsdl/schematron"
+                    context="tei:bibl/tei:title/@ref | tei:usg/tei:name[@type='place']/@ref | tei:sense/@ana">
+               <s:let name="idRef" value="."/>
+               <s:let name="localID"
+                      value="if (matches($idRef,'^#')) then substring-after($idRef,'#') else ()"/>
+               <s:let name="prefixDefs" value="root()//tei:prefixDef"/>
+               <s:let name="prefixRegex"
+                      value="concat('^(',string-join($prefixDefs/@ident,'|'),'):(.+)$')"/>
+               <s:let name="prefixMatch"
+                      value="if (exists($prefixDefs)) then analyze-string($idRef, $prefixRegex)//*:group[1] else ()"/>
+               <s:let name="referenceMatch"
+                      value="if (exists($prefixDefs)) then analyze-string($idRef, $prefixRegex)//*:group[2] else ()"/>
+               <s:let name="prefixDef"
+                      value="if (exists($prefixMatch)) then $prefixDefs[@ident = $prefixMatch] else ()"/>
+               <s:let name="prefixGroups"
+                      value="if (exists($prefixMatch)) then analyze-string($referenceMatch, $prefixDef/@matchPattern)//*:group else ()"/>
+               <s:let name="grpr1"
+                      value="if (exists($prefixGroups[@nr = '1'])) then replace($prefixDef/@replacementPattern,'\$1', $prefixGroups[@nr = '1']) else $prefixDef/@replacementPattern"/>
+               <s:let name="grpr2"
+                      value="if (exists($prefixGroups[@nr = '2'])) then replace($grpr1,'\$2', $prefixGroups[@nr = '2']) else $grpr1"/>
+               <s:let name="grpr3"
+                      value="if (exists($prefixGroups[@nr = '3'])) then replace($grpr2,'\$3', $prefixGroups[@nr = '3']) else $grpr2"/>
+               <s:let name="grpr4"
+                      value="if (exists($prefixGroups[@nr = '4'])) then replace($grpr3,'\$4', $prefixGroups[@nr = '4']) else $grpr3"/>
+               <s:let name="grpr5"
+                      value="if (exists($prefixGroups[@nr = '5'])) then replace($grpr4,'\$5', $prefixGroups[@nr = '5']) else $grpr4"/>
+               <s:let name="grpr6"
+                      value="if (exists($prefixGroups[@nr = '6'])) then replace($grpr5,'\$6', $prefixGroups[@nr = '6']) else $grpr5"/>
+               <s:let name="grpr7"
+                      value="if (exists($prefixGroups[@nr = '7'])) then replace($grpr6,'\$7', $prefixGroups[@nr = '7']) else $grpr6"/>
+               <s:let name="grpr8"
+                      value="if (exists($prefixGroups[@nr = '8'])) then replace($grpr7,'\$8', $prefixGroups[@nr = '8']) else $grpr7"/>
+               <s:let name="grpr9"
+                      value="if (exists($prefixGroups[@nr = '9'])) then replace($grpr8,'\$9', $prefixGroups[@nr = '9']) else $grpr8"/>
+               <s:let name="grpr10"
+                      value="if (exists($prefixGroups[@nr = '10'])) then replace($grpr9,'\$10', $prefixGroups[@nr = '10']) else $grpr9"/>
+               <s:let name="targetRaw"
+                      value="if ($localID != '') then $idRef else if (exists($prefixDef)) then $grpr10 else $idRef"/>
+               <s:let name="target" value="translate($targetRaw,'\','/')"/>
+               <s:let name="targetResolvesLocalOrRemote"
+                      value="if ($localID != '' ) then exists(root()//*[@xml:id = $localID]) else if (matches($idRef,'^(http|https)')) then true() else false()"/>
+               <s:let name="relativeTarget" value="resolve-uri($target, base-uri($idRef))"/>
+               <s:let name="targetResolves"
+                      value="if ($targetResolvesLocalOrRemote) then $targetResolvesLocalOrRemote else doc-available($relativeTarget)"/>
+               <s:report test="$target = ''">unexpected target "<s:value-of select="$idRef"/>" in reference <s:value-of select="local-name($idRef)"/>
+               </s:report>
+               <s:assert test="$targetResolves">the target "<s:value-of select="$target"/>" of pointer "<s:value-of select="$idRef"/>" cannot be resolved <s:value-of select="if ($targetResolvesLocalOrRemote) then '' else '('||$relativeTarget||')'"/>
+               </s:assert>
+               <s:report test="count(tokenize($idRef,' ')) gt 1">pointer "<s:value-of select="$idRef"/>" contains more than one references (whitespace)</s:report>
             </s:rule>
          </pattern>
          <ref name="att.global.attribute.n"/>
@@ -3792,29 +3906,27 @@ Suggested values include: 1] gloss (gloss); 2] index (index); 3] instructions (i
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
                   href="http://www.rfc-editor.org/rfc/bcp/bcp47.txt">BCP 47</a>.</a:documentation>
             <choice>
+               <value>ar</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
                <value>ar-acm-x-shawi-vicav</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
                <value>ar-Latn</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+               <value>de</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
                <value>en</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
-               <value>de</value>
+               <value>es</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+               <value>fr</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
                <value>gr</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
                <value>gr-Latn</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
-               <value>tr</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
-               <value>fr</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
-               <value>es</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
-               <value>tr</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
                <value>ku</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
-               <value>ar</value>
+               <value>tr</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
             </choice>
          </attribute>
@@ -3853,7 +3965,7 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
          </zeroOrMore>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-sense-senseChildrenOrder-constraint-rule-37">
+                  id="shawi-sense-senseChildrenOrder-constraint-rule-38">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:sense">
@@ -3905,14 +4017,11 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
          </zeroOrMore>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-form-compoundOrth-constraint-rule-38">
+                  id="shawi-form-compoundOrth-constraint-rule-39">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:form[@type='lemma']/tei:orth[contains(., ' ') or matches(., '\w+-\w+')]">
-               <s:assert test="parent::tei:form[@subtype = 'compound']">a form
-                                        type lemma with an orth that contains a space or a hyphen
-                                        (not at the beginning or end of a string) has to have a
-                                        subtype compound</s:assert>
+               <s:assert test="parent::tei:form[@subtype = 'compound']">a form type lemma with an orth that contains a space or a hyphen (not at the beginning or end of a string) has to have a subtype compound</s:assert>
             </s:rule>
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
@@ -3925,7 +4034,7 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-form-noType-constraint-rule-40">
+                  id="shawi-form-noType-constraint-rule-41">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:form[not(@type)]">
@@ -3934,7 +4043,7 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-form-formChildrenOrder-constraint-rule-41">
+                  id="shawi-form-formChildrenOrder-constraint-rule-42">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:form">
@@ -3945,18 +4054,16 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-form-form-type-constraint-rule-42">
+                  id="shawi-form-form-type-constraint-rule-43">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
-                    context="tei:form[not(parent::tei:cit)]">
-               <s:assert test="exists(@type)">@type is reqired on all forms except
-                              examples or translations.</s:assert>
+                    context="tei:form[@type='derivative']">
+               <s:assert test="tei:gramGrp">a derived word needs a pos</s:assert>
             </s:rule>
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:form[@type = 'variant']">
-               <s:assert test="parent::tei:form[@type = ('lemma','multiWordUnit', 'inflected')]">a variant must be a direct child of the main form (type = "lemma",
-                              "multiWordUnit" or "inflected").</s:assert>
+               <s:assert test="parent::tei:form[@type = ('lemma', 'inflected', 'derivative')]">a variant must be a direct child of the main form (type = "lemma", "derivative" or "inflected").</s:assert>
             </s:rule>
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
@@ -3969,6 +4076,12 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
                     context="tei:form[@subtype='compound']">
                <s:assert test="@type='lemma'">The subtype "compound" must be accompanied
                               by the type attribute "lemma".</s:assert>
+            </s:rule>
+            <s:rule xmlns="http://www.tei-c.org/ns/1.0"
+                    xmlns:s="http://purl.oclc.org/dsdl/schematron"
+                    context="tei:form[not(parent::tei:cit)]">
+               <s:assert test="exists(@type)">@type is reqired on all forms except
+                              examples or translations.</s:assert>
             </s:rule>
          </pattern>
          <ref name="att.global.attribute.xmlid"/>
@@ -4023,7 +4136,7 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
                   <value>phrase</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">multiple-word lexical item</a:documentation>
                   <value>stem</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">This type is used in FarsiDict only.</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">This type is used in isiZuluDict and FarsiDict only.</a:documentation>
                </choice>
             </attribute>
          </optional>
@@ -4079,14 +4192,11 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
          <ref name="macro.lexicalParaContent"/>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-gram-gram-constraints-constraint-rule-46">
+                  id="shawi-gram-gram-constraints-constraint-rule-48">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:gram[@type = 'morphPattern']">
-               <s:assert test="parent::tei:gramGrp/parent::tei:form[@type]">a
-                                        gram type morphPattern must be a direct child of a gramGrp
-                                        and a direct grandchild of a form with a type
-                                        attribute</s:assert>
+               <s:assert test="parent::tei:gramGrp/parent::tei:form[@type]">a gram type morphPattern must be a direct child of a gramGrp and a direct grandchild of a form with a type attribute</s:assert>
             </s:rule>
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
@@ -4114,22 +4224,24 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
                     context="tei:gram[@type = 'subc'][normalize-space(.)=('fraction','ordinal')]">
                <s:assert test="../tei:gram[@type='pos'] = 'numeral'">​value "<s:value-of select="."/>" is not expected in gram[@type='subc'] ​when used in combination with in​ gram[@type='pos'][. = "<s:value-of select="../tei:gram[@type='pos']"/>"]. The expected value is "numeral".</s:assert>
             </s:rule>
+            <s:rule xmlns="http://www.tei-c.org/ns/1.0"
+                    xmlns:s="http://purl.oclc.org/dsdl/schematron"
+                    context="tei:gram[@xml:lang]">
+               <s:assert test="@xml:lang != 'ar'"/>
+            </s:rule>
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-gram-gram-constraints-constraint-rule-52">
+                  id="shawi-gram-gram-constraints-constraint-rule-55">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
-                    context="tei:gram[@type = 'morphPattern']">
-               <s:assert test="parent::tei:gramGrp/parent::tei:form[@type]">a
-                              gram type morphPattern must be a direct child of a gramGrp
-                              and a direct grandchild of a form with a type
-                              attribute</s:assert>
+                    context="tei:gram">
+               <s:assert test="parent::tei:gramGrp">gram must be a direct child of gramGrp</s:assert>
             </s:rule>
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
-                    context="tei:gram[@type = 'polarity']">
-               <s:assert test="normalize-space(.) = 'negative'">'gram' elements with type 'polarity' can only have the value 'negative'</s:assert>
+                    context="tei:gram[@type = 'pos']">
+               <s:assert test=".=('adjective','adjectivePhrase','adverb','defArticle','collectiveNoun',                               'conjunction','demonstrativeParticle','discourseParticle','elative',                               'existential','fraction','genitiveParticle','indefArticle', 'indefinite', 'indefinitePronoun','interjection','interrogative',                               'interrogativeAdverb','interrogativePronoun','negationParticle','nomenVicis','nominalLinker','noun','nounPhrase',                               'numeral','ordinalNumber','particle','personalName',                               'personalPronoun','preposition','prepositionalPhrase', 'presentativeParticle', 'pronoun','pronounSuffix','properName',                               'properNoun','pseudoVerb','quantifier','reflexivePronoun','relativeParticle','relativePronoun','responseParticle','unitNoun','verb','verbalNoun'                               )">Value of @pos is not valid.</s:assert>
             </s:rule>
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
@@ -4140,6 +4252,11 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:gram[@type='construction']">
                <s:assert test="exists(@xml:space)">Constructions need to have xml:space="preserve"</s:assert>
+            </s:rule>
+            <s:rule xmlns="http://www.tei-c.org/ns/1.0"
+                    xmlns:s="http://purl.oclc.org/dsdl/schematron"
+                    context="tei:gram[@type='construction']">
+               <s:assert test="exists(@xml:lang)">Constructions need to have xml:lang</s:assert>
             </s:rule>
          </pattern>
          <ref name="att.global.attributes"/>
@@ -4172,6 +4289,8 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
                <value>collocate</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+               <value>agreement</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
                <value>arguments</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">arguments to a verb (see above)</a:documentation>
                <value>constraint</value>
@@ -4187,20 +4306,30 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">derived verb class</a:documentation>
                <value>diaRoot</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">diachronic root</a:documentation>
+               <value>function</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">possible values: copulative (ShawiDict, isiZuluDict)</a:documentation>
                <value>morphPattern</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">morphological pattern</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">morphological pattern: for Semitic languages</a:documentation>
+               <value>morphStruct</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">This is used to indicate the distinct morphemes a word is made up of. It is used in isiZuluDict.</a:documentation>
                <value>msd</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">The abbreviation stands for morphosyntactic description. The value of this gram-type can be "activeParticiple|passiveParticiple|determined"</a:documentation>
+               <value>nomClass</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Used for "nominal class" in isiZuluDict.</a:documentation>
                <value>nominalState</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Used for "status constructus"</a:documentation>
                <value>person</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
                <value>polarity</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">possible value: negative</a:documentation>
                <value>root</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">synchronous root</a:documentation>
+               <value>semType</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">values: inchoative</a:documentation>
                <value>state</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">construct</a:documentation>
+               <value>stem</value>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Used in isiZuluDict and farsiDict </a:documentation>
                <value>synRoot</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">synchronous root</a:documentation>
                <value>voice</value>
@@ -4232,7 +4361,7 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
          </oneOrMore>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-gramGrp-gramGrpChildrenOrder-constraint-rule-56">
+                  id="shawi-gramGrp-gramGrpChildrenOrder-constraint-rule-60">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:gramGrp">
@@ -4245,7 +4374,7 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-gramGrp-gramGrpPosition-constraint-rule-57">
+                  id="shawi-gramGrp-gramGrpPosition-constraint-rule-61">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:entry/tei:gramGrp">
@@ -4254,12 +4383,7 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-gramGrp-gramGrpChildrenOrder-constraint-rule-58">
-            <s:rule xmlns="http://www.tei-c.org/ns/1.0"
-                    xmlns:s="http://purl.oclc.org/dsdl/schematron"
-                    context="tei:gramGrp">
-               <s:assert test="count(tei:gram[@type='pos'])&lt;2">Only one pos allowed</s:assert>
-            </s:rule>
+                  id="shawi-gramGrp-gramGrpChildrenOrder-constraint-rule-62">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:gramGrp">
@@ -4268,6 +4392,24 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
                <s:assert test="count(tei:gram[@type='morphPattern']) &lt; 2 or not(tei:gram[@type='morphPattern'][1]/following-sibling::*[not(self::tei:gram[@type='morphPattern'])]/following-sibling::tei:gram[@type='morphPattern'])">All gramGrp elements with type morphPattern must occur consecutively without any other elements between them.</s:assert>
                <s:assert test="count(tei:gram[@type='pos']) &lt; 2 or not(tei:gram[@type='pos'][1]/following-sibling::*[not(self::tei:gram[@type='pos'])]/following-sibling::tei:gram[@type='pos'])">All gramGrp elements with type pos must occur consecutively without any other elements between them.</s:assert>
                <s:assert test="count(tei:gram[@type='synRoot']) &lt; 2 or not(tei:gram[@type='synRoot'][1]/following-sibling::*[not(self::tei:gram[@type='synRoot'])]/following-sibling::tei:gram[@type='synRoot'])">All gramGrp elements with type synRoot must occur consecutively without any other elements between them.</s:assert>
+            </s:rule>
+         </pattern>
+         <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
+                  xmlns:rng="http://relaxng.org/ns/structure/1.0"
+                  id="shawi-gramGrp-gramGrpPosNumber-constraint-rule-63">
+            <s:rule xmlns="http://www.tei-c.org/ns/1.0"
+                    xmlns:s="http://purl.oclc.org/dsdl/schematron"
+                    context="tei:gramGrp">
+               <s:assert test="count(tei:gram[@type='pos'])&lt;2">Only one pos allowed</s:assert>
+            </s:rule>
+         </pattern>
+         <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
+                  xmlns:rng="http://relaxng.org/ns/structure/1.0"
+                  id="shawi-gramGrp-gramGrpPosition-constraint-rule-64">
+            <s:rule xmlns="http://www.tei-c.org/ns/1.0"
+                    xmlns:s="http://purl.oclc.org/dsdl/schematron"
+                    context="tei:entry/tei:gramGrp">
+               <s:assert test="following-sibling::*[1][self::tei:sense] or following-sibling::*[1][self::tei:etym]">gramGrp is in the wrong place.</s:assert>
             </s:rule>
          </pattern>
          <ref name="att.global.attributes"/>
@@ -4300,11 +4442,20 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
          </zeroOrMore>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-etym-etymChildrenOrder-constraint-rule-60">
+                  id="shawi-etym-etymChildrenOrder-constraint-rule-65">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:etym">
                <s:assert test="count(tei:cit[@type='etymon']) &lt; 2 or not(tei:cit[@type='etymon'][1]/following-sibling::*[not(self::tei:cit[@type='etymon'])]/following-sibling::tei:cit[@type='etymon'])">All cit elements with type etymon must occur consecutively without any other elements between them.</s:assert>
+            </s:rule>
+         </pattern>
+         <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
+                  xmlns:rng="http://relaxng.org/ns/structure/1.0"
+                  id="shawi-etym-etymon-constraint-rule-66">
+            <s:rule xmlns="http://www.tei-c.org/ns/1.0"
+                    xmlns:s="http://purl.oclc.org/dsdl/schematron"
+                    context="tei:etym/tei:cit">
+               <s:assert test="exists(@type[.='etymon'])">In the context of etym cit/@type must be "etymon"</s:assert>
             </s:rule>
          </pattern>
          <ref name="att.global.attributes"/>
@@ -4354,7 +4505,7 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
          </choice>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-usg-usgChildrenOrder-constraint-rule-61">
+                  id="shawi-usg-usgChildrenOrder-constraint-rule-67">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:usg">
@@ -4364,13 +4515,12 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-usg-name-in-usg-constraint-rule-62">
+                  id="shawi-usg-name-in-usg-constraint-rule-68">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:usg[not(@type = 'geographic') and not(@type='socioCultural') and not(@type='pragmatics')]">
                <s:report test="exists(tei:name)">the name element must only occur inside
-                              of usg elements with @type="geographic" or
-                              @type="socioCultural".</s:report>
+                              of usg elements with @type="geographic" or @type="socioCultural".</s:report>
             </s:rule>
          </pattern>
          <ref name="att.global.attributes"/>
@@ -4418,6 +4568,15 @@ Suggested values include: 1] mainEntry; 2] wordFamily; 3] homonymicEntry; 4] rel
                <ref name="model.global"/>
             </choice>
          </zeroOrMore>
+         <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
+                  xmlns:rng="http://relaxng.org/ns/structure/1.0"
+                  id="shawi-xr-xrPosition-constraint-rule-69">
+            <s:rule xmlns="http://www.tei-c.org/ns/1.0"
+                    xmlns:s="http://purl.oclc.org/dsdl/schematron"
+                    context="tei:xr">
+               <s:assert test="not(preceding-sibling::*[1]=tei:sense) and                                             not(preceding-sibling::*[1]=tei:cit)">xr in wrong place</s:assert>
+            </s:rule>
+         </pattern>
          <ref name="att.global.attributes"/>
          <ref name="att.lexicographic.attributes"/>
          <attribute xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"
@@ -4563,21 +4722,6 @@ Sample values include: 1] Unicode (Unicode); 2] Bridwell (E. Nelson Bridwell); 3
                </data>
             </attribute>
          </optional>
-         <empty/>
-      </element>
-   </define>
-   <define name="charDecl">
-      <element name="charDecl">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(character declarations) provides information about nonstandard characters and glyphs. [5.2. Markup Constructs for Representation of Characters and Glyphs]</a:documentation>
-         <group>
-            <oneOrMore>
-               <choice>
-                  <ref name="char"/>
-                  <ref name="glyph"/>
-               </choice>
-            </oneOrMore>
-         </group>
-         <ref name="att.global.attributes"/>
          <empty/>
       </element>
    </define>
@@ -5355,6 +5499,9 @@ Sample values include: 1] Unicode (Unicode); 2] Bridwell (E. Nelson Bridwell); 3
             </optional>
             <ref name="profileDesc"/>
             <optional>
+               <ref name="xenoData"/>
+            </optional>
+            <optional>
                <ref name="revisionDesc"/>
             </optional>
          </group>
@@ -5644,24 +5791,16 @@ Suggested values include: 1] ISBN; 2] ISSN; 3] DOI; 4] URI; 5] VIAF; 6] ESTC; 7]
    <define name="encodingDesc">
       <element name="encodingDesc">
          <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(encoding description) documents the relationship between an electronic text and the source or sources from which it was derived. [2.3. The Encoding Description 2.1.1. The TEI Header and Its Components]</a:documentation>
-         <oneOrMore>
+         <zeroOrMore>
             <choice>
-               <ref name="model.encodingDescPart"/>
-               <ref name="model.pLike"/>
+               <ref name="p"/>
+               <ref name="classDecl"/>
+               <ref name="editorialDecl"/>
+               <ref name="tagsDecl"/>
+               <ref name="listPrefixDef"/>
             </choice>
-         </oneOrMore>
+         </zeroOrMore>
          <ref name="att.global.attributes"/>
-         <empty/>
-      </element>
-   </define>
-   <define name="projectDesc">
-      <element name="projectDesc">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(project description) describes in detail the aim or purpose for which an electronic file was encoded, together with any other relevant information concerning the process by which it was assembled or collected. [2.3.1. The Project Description 2.3. The Encoding Description 16.3.2. Declarable Elements]</a:documentation>
-         <oneOrMore>
-            <ref name="model.pLike"/>
-         </oneOrMore>
-         <ref name="att.global.attributes"/>
-         <ref name="att.declarable.attributes"/>
          <empty/>
       </element>
    </define>
@@ -5861,16 +6000,6 @@ Sample values include: 1] first-line; 2] first-letter; 3] before; 4] after</a:do
          <empty/>
       </element>
    </define>
-   <define name="appInfo">
-      <element name="appInfo">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(application information) records information about an application which has edited the TEI file. [2.3.11. The Application Information Element]</a:documentation>
-         <oneOrMore>
-            <ref name="model.applicationLike"/>
-         </oneOrMore>
-         <ref name="att.global.attributes"/>
-         <empty/>
-      </element>
-   </define>
    <define name="profileDesc">
       <element name="profileDesc">
          <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(text-profile description) provides a detailed description of non-bibliographic aspects of a text, specifically the languages and sublanguages used, the situation in which it was produced, the participants and their setting. [2.4. The Profile Description 2.1.1. The TEI Header and Its Components]</a:documentation>
@@ -5878,6 +6007,21 @@ Sample values include: 1] first-line; 2] first-letter; 3] before; 4] after</a:do
             <ref name="model.profileDescPart"/>
          </oneOrMore>
          <ref name="att.global.attributes"/>
+         <empty/>
+      </element>
+   </define>
+   <define name="xenoData">
+      <element name="xenoData">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(non-TEI metadata) provides a container element into which metadata in non-TEI formats may be placed. [2.5. Non-TEI Metadata]</a:documentation>
+         <choice>
+            <text/>
+            <oneOrMore>
+               <ref name="anyElement_xenoData_1"/>
+            </oneOrMore>
+         </choice>
+         <ref name="att.global.attributes"/>
+         <ref name="att.declarable.attributes"/>
+         <ref name="att.typed.attributes"/>
          <empty/>
       </element>
    </define>
@@ -5987,6 +6131,41 @@ Sample values include: 1] first-line; 2] first-letter; 3] before; 4] after</a:do
          <ref name="att.global.attributes"/>
          <ref name="att.declarable.attributes"/>
          <empty/>
+      </element>
+   </define>
+   <define name="prefixDef">
+      <element name="prefixDef">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+         <empty/>
+         <ref name="att.global.attributes"/>
+         <attribute name="ident">
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+            <data type="token">
+               <param name="pattern">[^\p{C}\p{Z}]+</param>
+            </data>
+         </attribute>
+         <attribute name="matchPattern">
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+            <data type="token"/>
+         </attribute>
+         <attribute name="replacementPattern">
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+            <data type="anyURI">
+               <param name="pattern">\S+</param>
+            </data>
+         </attribute>
+         <empty/>
+      </element>
+   </define>
+   <define name="listPrefixDef">
+      <element name="listPrefixDef">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+         <oneOrMore>
+            <choice>
+               <ref name="prefixDef"/>
+               <ref name="p"/>
+            </choice>
+         </oneOrMore>
       </element>
    </define>
    <define name="listChange">
@@ -6109,7 +6288,7 @@ Sample values include: 1] first-line; 2] first-letter; 3] before; 4] after</a:do
          <ref name="macro.lexicalParaContent"/>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-seg-seg-context-constraint-rule-63">
+                  id="shawi-seg-seg-context-constraint-rule-70">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:seg[@type = 'hint']">
@@ -6542,7 +6721,7 @@ Sample values include: 1] sponsor; 2] recommend; 3] discredit; 4] pledged</a:doc
          </group>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-body-body-children-constraint-rule-64">
+                  id="shawi-body-body-children-constraint-rule-71">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:body">
@@ -6605,7 +6784,7 @@ Sample values include: 1] sponsor; 2] recommend; 3] discredit; 4] pledged</a:doc
          </group>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-div-div-example-children-constraint-rule-65">
+                  id="shawi-div-div-example-children-constraint-rule-72">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:div[@type = 'examples']">
@@ -6621,7 +6800,7 @@ Sample values include: 1] sponsor; 2] recommend; 3] discredit; 4] pledged</a:doc
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-div-abstractModel-structure-div-in-l-constraint-rule-67">
+                  id="shawi-div-abstractModel-structure-div-in-l-constraint-rule-74">
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:s="http://purl.oclc.org/dsdl/schematron"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
@@ -6634,7 +6813,7 @@ Sample values include: 1] sponsor; 2] recommend; 3] discredit; 4] pledged</a:doc
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-div-abstractModel-structure-div-in-ab-or-p-constraint-rule-68">
+                  id="shawi-div-abstractModel-structure-div-in-ab-or-p-constraint-rule-75">
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:s="http://purl.oclc.org/dsdl/schematron"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
@@ -6704,7 +6883,7 @@ Sample values include: 1] sponsor; 2] recommend; 3] discredit; 4] pledged</a:doc
          </zeroOrMore>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  id="shawi-fs-hasStatusCheck-constraint-rule-69">
+                  id="shawi-fs-hasStatusCheck-constraint-rule-76">
             <s:rule xmlns="http://www.tei-c.org/ns/1.0"
                     xmlns:s="http://purl.oclc.org/dsdl/schematron"
                     context="tei:entry/tei:fs">
