@@ -510,9 +510,13 @@
             <div>
                 <head>Part 2: Formal Specification</head>
 
-                <schemaSpec ident="shawi"
+<!--                <schemaSpec ident="shawi"
                     source="https://raw.githubusercontent.com/acdh-oeaw/generic-dict-schema/main/schema/tmp/acdh-ch-dicts.compiled.odd">
-
+                    -->
+                     
+                <schemaSpec ident="shawi"
+                    source="file:\\\C:\Users\KMoerth\ch_data\_projects\generic-dict-schema\schema\tmp\acdh-ch-dicts__compiled.odd">
+                    
                     <!-- We copy all modules from Generic dicts  -->
                     <moduleRef key="derived-module-TEILex0"/>
                     <moduleRef key="analysis"/>
@@ -554,13 +558,6 @@
                         <content>
                             <elementRef key="model.gramPart" minOccurs="1" maxOccurs="unbounded"/>
                         </content>
-                        <constraintSpec ident="gram-roots" scheme="schematron">
-                            <constraint>
-                                <s:rule context="tei:gramGrp">
-                                    <s:assert test="not(tei:gram[@type='synRoot']) = not(tei:gram[@type='diaRoot'])">if there is a gram type 'diaRoot', there has to be a gram type 'synRoot' in the same gramGrp, and vice versa</s:assert>
-                                </s:rule>
-                            </constraint>
-                        </constraintSpec>
                         <constraintSpec ident="gramGrpChildrenOrder" scheme="schematron">
                             <constraint>
                                 <s:rule context="tei:gramGrp">
@@ -572,6 +569,14 @@
                                 </s:rule>
                             </constraint>
                         </constraintSpec>
+                        <constraintSpec ident="gramGrpPosition" scheme="schematron">
+                            <constraint>
+                                <s:rule context="tei:entry/tei:gramGrp">
+                                    <s:assert test="following-sibling::*[1][self::tei:sense] or following-sibling::*[1][self::tei:etym]">gramGrp is in the wrong place.</s:assert>
+                                </s:rule>
+                            </constraint>
+                        </constraintSpec>
+                        
                     </elementSpec>
 
                     <elementSpec ident="gram" mode="change" module="dictionaries">
@@ -601,7 +606,17 @@
                                     <s:assert test="../tei:gram[@type='pos'] = 'numeral'">​value "<s:value-of select="."/>" is not expected in gram[@type='subc'] ​when used in combination with in​ gram[@type='pos'][. = "<s:value-of select="../tei:gram[@type='pos']"/>"]. The expected value is "numeral".</s:assert>
                                 </s:rule>​
                             </constraint>
-                        </constraintSpec>    
+                        </constraintSpec>
+                        <!-- 
+                        <attList>
+                            <attDef ident="space" ns="http://www.w3.org/XML/1998/namespace" usage="opt">
+                                <desc>Allow xml:space on gram to preserve whitespace.</desc>
+                                <valList type="closed">
+                                    <valItem ident="preserve"/>
+                                </valList>
+                            </attDef>                            
+                        </attList>
+                         -->
                     </elementSpec>
                     
                     
@@ -610,7 +625,7 @@
                             <desc>assert that @xml:lang is added to elements with object language</desc>
                             <constraint>
                                 <s:rule
-                                    context="tei:entry|tei:gram[@type=('arguments','collocate','diaRoot','government','morphPattern','synRoot')]|tei:orth|tei:quote">
+                                    context="tei:entry|tei:gram[@type=('arguments','collocate','diaRoot','government','synRoot','root')]|tei:orth|tei:quote">
                                     <s:assert test="exists(@xml:lang)">Elements containing object language must have an @xml:lang attribute.</s:assert>
                                 </s:rule>
                             </constraint>
@@ -622,10 +637,12 @@
                                     <valItem ident="ar-Latn"/>
                                     <valItem ident="en"/>
                                     <valItem ident="de"/>
+                                    <valItem ident="gr"/>
+                                    <valItem ident="gr-Latn"/>
                                     <valItem ident="tr"/>
                                     <valItem ident="fr"/>
                                     <valItem ident="es"/>
-                                    <valItem ident="tu"/>
+                                    <valItem ident="tr"/>
                                     <valItem ident="ku"/>
                                     <valItem ident="ar"/>
                                 </valList>
@@ -633,7 +650,25 @@
                         </attList>
                     </classSpec>
                     
-
+                    <elementSpec ident="quote" mode="change" module="core">
+                        <constraintSpec ident="quote-constraints" scheme="schematron">
+                            <constraint>
+                                <s:rule context="tei:quote[tei:seg]">
+                                    <s:assert test="exists(@xml:space)">a quote with seg's needs to have xml:space="preserve"</s:assert>
+                                </s:rule>                        
+                            </constraint>
+                        </constraintSpec>    
+<!--                         <attList>
+                            <attDef ident="space" ns="http://www.w3.org/XML/1998/namespace" usage="opt">
+                                <desc>Allow xml:space on quote to preserve whitespace.</desc>
+                                <valList type="closed">
+                                    <valItem ident="preserve"/>
+                                </valList>
+                            </attDef>
+                        </attList>
+                         -->
+                    </elementSpec>
+                    
                     <elementSpec ident="form" mode="change" module="dictionaries">
                         <constraintSpec ident="compoundOrth" scheme="schematron">
                             <constraint>
@@ -643,9 +678,6 @@
                                         type lemma with an orth that contains a space or a hyphen
                                         (not at the beginning or end of a string) has to have a
                                         subtype compound</s:assert>
-                                </s:rule>
-                                <s:rule context="tei:form[@type=('lemma','variant','inflected')]">
-                                    <s:assert test="tei:usg[@type='geographic']">lemmas, inflected forms and variants must inlcude usg[@type='geographic']</s:assert>
                                 </s:rule>
                                 <s:rule context="tei:form[@subtype='compound']">
                                     <s:assert
@@ -702,7 +734,16 @@
                                 </s:rule>
                             </constraint>
                         </constraintSpec>
+                        
+                        <constraintSpec ident="listBiblPosition" scheme="schematron">
+                            <constraint>
+                                <s:rule context="tei:listBibl">
+                                    <s:assert test="following-sibling::*[1][self::tei:fs]">listBibl must be immediately followed by fs.</s:assert>
+                                </s:rule>
+                            </constraint>
+                        </constraintSpec>
                     </elementSpec>
+                    
                     
                     <elementSpec ident="biblScope" mode="change" module="dictionaries">
                         <constraintSpec ident="biblScope-context" scheme="schematron">
@@ -745,6 +786,14 @@
                                 </s:rule>
                             </constraint>
                         </constraintSpec>
+                        
+                        <constraintSpec ident="etymCit" scheme="schematron">
+                            <constraint>
+                                <s:rule context="tei:cit[@type='etymon']">
+                                    <s:assert test="parent::tei:etym">missing etym element</s:assert>
+                                </s:rule>
+                            </constraint>
+                        </constraintSpec>                        
                     </elementSpec>
                     
                     <elementSpec ident="sense" mode="change" module="dictionaries">
@@ -758,7 +807,7 @@
                             </constraint>
                         </constraintSpec>
                     </elementSpec>
-
+                    
                     <elementSpec ident="entry" mode="change" module="dictionaries">
                         <constraintSpec ident="entryChildrenOrder" scheme="schematron">
                             <constraint>
