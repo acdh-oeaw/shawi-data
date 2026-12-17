@@ -22,7 +22,7 @@
         <xsl:variable name="type">
             <xsl:choose>
                 <xsl:when test="$media/@mimeType='audio/wav'">audio-master</xsl:when>
-                <xsl:when test="$media/@mimeType='audio/mp3'">audio-public</xsl:when>
+                <xsl:when test="$media/@mimeType='audio/mp4'">audio-public</xsl:when>
             </xsl:choose>
         </xsl:variable>
         <xsl:value-of select="concat('#',substring-before(substring-after($url,'/'),'.'),'-',$type)"/>
