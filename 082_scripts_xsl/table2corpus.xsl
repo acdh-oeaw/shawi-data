@@ -596,6 +596,16 @@
             </respStmt>
         </xsl:if>
 
+        <xsl:variable name="glossingPerson" select="normalize-space(tei:cell[$cn('Recordings')('glossed by')])"/>
+        <xsl:if test="$glossingPerson != ''">
+            <respStmt>
+                <persName ref="{$teiCorpusPrefix}:{_:personReferenceByName($glossingPerson)}">
+                    <xsl:value-of select="$glossingPerson"/>
+                </persName>
+                <resp>glossing</resp>
+            </respStmt>
+        </xsl:if>
+
         <xsl:variable name="transferPerson" select="normalize-space(tei:cell[$cn('Recordings')('transfer to ELAN')])"/>
         <xsl:if test="$transferPerson != ''">
             <respStmt>
