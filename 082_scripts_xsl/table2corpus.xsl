@@ -157,14 +157,10 @@
         <xsl:param name="textID"/>
         <xsl:param name="audioFile"/>
         <titleStmt>
+            <!-- title: remove ID as well as place, year and file ending, replace underscore with space -->
             <xsl:if test="$textID != ''">
                 <title level="a"><xsl:value-of select="
-                    concat(
-                        replace(replace(replace($audioFile, '^.*?_', ''), '-\d{4}\.wav$', ''), '[-_]', ' '),
-                        if (matches($textID, '\d{3}\w$'))
-                            then concat(' (', substring($textID, string-length($textID), 1), ')')
-                        else ''
-                    )
+                    replace(replace(replace($audioFile, '^.*?_', ''), '-[\w-]*-\d{4}\.wav$', ''), '[_]', ' ')
                 "/></title>
             </xsl:if>
             <title level="s">SHAWI Corpus</title>
