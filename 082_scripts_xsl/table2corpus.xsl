@@ -330,21 +330,17 @@
                     <ab>
                         <xsl:variable name="transcribingPerson" select="normalize-space(tei:cell[$cn('Recordings')('transcribed by')])"/>
                         <xsl:choose>
-                            <xsl:when test="$transcribingPerson = 'No Need/ unqualified'">
-                                <gap reason="sampling"/>
+                            <xsl:when test="$transcribingPerson = 'No Need/ unqualified' or $transcribingPerson = ''">
+                                <gap/>
                                 <note>This recording has not been transcribed.</note>
                             </xsl:when>
                             <xsl:otherwise>
-                                <ref target="{$textID}">
+                                <ref target="{concat(
+                                    'https://raw.githubusercontent.com/acdh-oeaw/shawi-data/refs/heads/main/010_manannot/',
+                                     replace($relPath, '.wav', '.xml')
+                                     )}">
                                     <xsl:if test="$textID != ''">
-                                        <xsl:value-of select="
-                                            concat(
-                                            replace(replace(replace($relPath, '^.*?_', ''), '-\d{4}\.wav$', ''), '[-_]', ' '),
-                                                if (matches($textID, '\d{3}\w$'))
-                                                    then concat(' (', substring($textID, string-length($textID), 1), ')')
-                                                else ''
-                                            )
-                                        "/>
+                                        <xsl:value-of select="replace(replace(replace($relPath, '^.*?_', ''), '-[\w-]*-\d{4}\.wav$', ''), '[-_]', ' ')"/>
                                     </xsl:if>
                                 </ref>
                                <note>The content of this recording has been processed into a TEI document.</note>
